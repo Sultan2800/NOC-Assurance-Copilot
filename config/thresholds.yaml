@@ -1,0 +1,16 @@
+telemetry:
+  stale_minutes: 8
+  missing_interval_penalty: 5
+  duplicate_penalty: 3
+  impossible_value_penalty: 15
+service:
+  registration_success_guardrail: 95.0
+  diameter_timeout_guardrail: 2.0
+  stable_success_floor: 98.0
+capacity:
+  minimum_headroom: 30.0
+correlation:
+  high_score: 0.75
+  temporal_window_minutes: 15
+confidence:
+  uncertain_below: 0.55

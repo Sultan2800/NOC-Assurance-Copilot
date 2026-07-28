@@ -1,0 +1,1301 @@
+{
+  "scenario_id": "SCN-002",
+  "name": "Scenario 2 — Expected New Normal After Node Isolation",
+  "short_name": "2 · New Normal",
+  "purpose": "Show that an expected KPI shift is not automatically an incident.",
+  "change": {
+    "change_id": "CH-SYN-1002",
+    "change_type": "Planned node isolation",
+    "scope": "Synthetic messaging pool",
+    "affected_services": [
+      "Messaging Service"
+    ],
+    "affected_resources": [
+      "MSG-NODE-1",
+      "MSG-NODE-2",
+      "MSG-NODE-3"
+    ],
+    "domain": "VAS / Messaging",
+    "classification": "Major",
+    "risk_level": "Medium",
+    "planned_start": "2026-07-28T09:50:00Z",
+    "planned_end": "2026-07-28T10:30:00Z",
+    "implementation_status": "Successful",
+    "precheck_status": "Passed",
+    "postcheck_status": "Passed with expected redistribution",
+    "rollback_plan_validated": true,
+    "planned_topology_change": true,
+    "requester_role": "L2 Engineer"
+  },
+  "kpis": {
+    "Isolated Node Traffic": [
+      {
+        "timestamp": "2026-07-28T09:00:00Z",
+        "metric": "node_traffic",
+        "value": 34.14,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-001",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:05:00Z",
+        "metric": "node_traffic",
+        "value": 34.09,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-002",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:10:00Z",
+        "metric": "node_traffic",
+        "value": 34.08,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-003",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:15:00Z",
+        "metric": "node_traffic",
+        "value": 33.93,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-004",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:20:00Z",
+        "metric": "node_traffic",
+        "value": 34.13,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-005",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:25:00Z",
+        "metric": "node_traffic",
+        "value": 33.97,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-006",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:30:00Z",
+        "metric": "node_traffic",
+        "value": 34.03,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-007",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:35:00Z",
+        "metric": "node_traffic",
+        "value": 34.09,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-008",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:40:00Z",
+        "metric": "node_traffic",
+        "value": 34.16,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-009",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:45:00Z",
+        "metric": "node_traffic",
+        "value": 33.86,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-010",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:50:00Z",
+        "metric": "node_traffic",
+        "value": 33.96,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-011",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:55:00Z",
+        "metric": "node_traffic",
+        "value": 34.0,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-012",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:00:00Z",
+        "metric": "node_traffic",
+        "value": 0.01,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-013",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:05:00Z",
+        "metric": "node_traffic",
+        "value": -0.0,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-014",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:10:00Z",
+        "metric": "node_traffic",
+        "value": -0.02,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-015",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:15:00Z",
+        "metric": "node_traffic",
+        "value": -0.02,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-016",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:20:00Z",
+        "metric": "node_traffic",
+        "value": -0.02,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-017",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:25:00Z",
+        "metric": "node_traffic",
+        "value": 0.0,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-018",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:30:00Z",
+        "metric": "node_traffic",
+        "value": 0.02,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-019",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:35:00Z",
+        "metric": "node_traffic",
+        "value": -0.0,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-020",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:40:00Z",
+        "metric": "node_traffic",
+        "value": -0.01,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-021",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:45:00Z",
+        "metric": "node_traffic",
+        "value": -0.0,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-022",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:50:00Z",
+        "metric": "node_traffic",
+        "value": 0.0,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-023",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:55:00Z",
+        "metric": "node_traffic",
+        "value": 0.0,
+        "baseline": 34.0,
+        "threshold": null,
+        "unit": "%",
+        "evidence_id": "KPI-024",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      }
+    ],
+    "Remaining Node CPU": [
+      {
+        "timestamp": "2026-07-28T09:00:00Z",
+        "metric": "cpu_utilization",
+        "value": 34.01,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-001",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:05:00Z",
+        "metric": "cpu_utilization",
+        "value": 34.09,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-002",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:10:00Z",
+        "metric": "cpu_utilization",
+        "value": 33.94,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-003",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:15:00Z",
+        "metric": "cpu_utilization",
+        "value": 33.9,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-004",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:20:00Z",
+        "metric": "cpu_utilization",
+        "value": 33.87,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-005",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:25:00Z",
+        "metric": "cpu_utilization",
+        "value": 34.02,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-006",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:30:00Z",
+        "metric": "cpu_utilization",
+        "value": 34.13,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-007",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:35:00Z",
+        "metric": "cpu_utilization",
+        "value": 34.1,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-008",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:40:00Z",
+        "metric": "cpu_utilization",
+        "value": 33.87,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-009",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:45:00Z",
+        "metric": "cpu_utilization",
+        "value": 34.01,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-010",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:50:00Z",
+        "metric": "cpu_utilization",
+        "value": 34.11,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-011",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:55:00Z",
+        "metric": "cpu_utilization",
+        "value": 34.1,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-012",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:00:00Z",
+        "metric": "cpu_utilization",
+        "value": 51.84,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-013",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:05:00Z",
+        "metric": "cpu_utilization",
+        "value": 51.69,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-014",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:10:00Z",
+        "metric": "cpu_utilization",
+        "value": 52.12,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-015",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:15:00Z",
+        "metric": "cpu_utilization",
+        "value": 52.05,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-016",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:20:00Z",
+        "metric": "cpu_utilization",
+        "value": 52.12,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-017",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:25:00Z",
+        "metric": "cpu_utilization",
+        "value": 52.03,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-018",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:30:00Z",
+        "metric": "cpu_utilization",
+        "value": 52.09,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-019",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:35:00Z",
+        "metric": "cpu_utilization",
+        "value": 52.05,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-020",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:40:00Z",
+        "metric": "cpu_utilization",
+        "value": 52.04,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-021",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:45:00Z",
+        "metric": "cpu_utilization",
+        "value": 51.64,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-022",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:50:00Z",
+        "metric": "cpu_utilization",
+        "value": 51.9,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-023",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:55:00Z",
+        "metric": "cpu_utilization",
+        "value": 52.15,
+        "baseline": 34.0,
+        "threshold": 70.0,
+        "unit": "%",
+        "evidence_id": "CAP-024",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      }
+    ],
+    "Service Success": [
+      {
+        "timestamp": "2026-07-28T09:00:00Z",
+        "metric": "service_success_rate",
+        "value": 98.91,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-001",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:05:00Z",
+        "metric": "service_success_rate",
+        "value": 98.99,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-002",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:10:00Z",
+        "metric": "service_success_rate",
+        "value": 99.48,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-003",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:15:00Z",
+        "metric": "service_success_rate",
+        "value": 99.34,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-004",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:20:00Z",
+        "metric": "service_success_rate",
+        "value": 99.18,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-005",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:25:00Z",
+        "metric": "service_success_rate",
+        "value": 99.02,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-006",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:30:00Z",
+        "metric": "service_success_rate",
+        "value": 99.24,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-007",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:35:00Z",
+        "metric": "service_success_rate",
+        "value": 98.72,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-008",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:40:00Z",
+        "metric": "service_success_rate",
+        "value": 99.59,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-009",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:45:00Z",
+        "metric": "service_success_rate",
+        "value": 99.02,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-010",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:50:00Z",
+        "metric": "service_success_rate",
+        "value": 99.45,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-011",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:55:00Z",
+        "metric": "service_success_rate",
+        "value": 98.85,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-012",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:00:00Z",
+        "metric": "service_success_rate",
+        "value": 99.32,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-013",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:05:00Z",
+        "metric": "service_success_rate",
+        "value": 99.5,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-014",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:10:00Z",
+        "metric": "service_success_rate",
+        "value": 99.46,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-015",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:15:00Z",
+        "metric": "service_success_rate",
+        "value": 98.72,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-016",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:20:00Z",
+        "metric": "service_success_rate",
+        "value": 98.9,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-017",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:25:00Z",
+        "metric": "service_success_rate",
+        "value": 99.08,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-018",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:30:00Z",
+        "metric": "service_success_rate",
+        "value": 98.83,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-019",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:35:00Z",
+        "metric": "service_success_rate",
+        "value": 98.78,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-020",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:40:00Z",
+        "metric": "service_success_rate",
+        "value": 99.35,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-021",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:45:00Z",
+        "metric": "service_success_rate",
+        "value": 98.9,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-022",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:50:00Z",
+        "metric": "service_success_rate",
+        "value": 98.61,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-023",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:55:00Z",
+        "metric": "service_success_rate",
+        "value": 99.51,
+        "baseline": 99.1,
+        "threshold": 98.0,
+        "unit": "%",
+        "evidence_id": "KPI-024",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      }
+    ],
+    "Capacity Headroom": [
+      {
+        "timestamp": "2026-07-28T09:00:00Z",
+        "metric": "capacity_headroom",
+        "value": 52.09,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-001",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:05:00Z",
+        "metric": "capacity_headroom",
+        "value": 52.06,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-002",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:10:00Z",
+        "metric": "capacity_headroom",
+        "value": 52.16,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-003",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:15:00Z",
+        "metric": "capacity_headroom",
+        "value": 51.99,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-004",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:20:00Z",
+        "metric": "capacity_headroom",
+        "value": 52.09,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-005",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:25:00Z",
+        "metric": "capacity_headroom",
+        "value": 51.85,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-006",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:30:00Z",
+        "metric": "capacity_headroom",
+        "value": 52.04,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-007",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:35:00Z",
+        "metric": "capacity_headroom",
+        "value": 52.06,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-008",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:40:00Z",
+        "metric": "capacity_headroom",
+        "value": 51.97,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-009",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:45:00Z",
+        "metric": "capacity_headroom",
+        "value": 51.83,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-010",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:50:00Z",
+        "metric": "capacity_headroom",
+        "value": 52.05,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-011",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:55:00Z",
+        "metric": "capacity_headroom",
+        "value": 51.74,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-012",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:00:00Z",
+        "metric": "capacity_headroom",
+        "value": 37.78,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-013",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:05:00Z",
+        "metric": "capacity_headroom",
+        "value": 38.07,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-014",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:10:00Z",
+        "metric": "capacity_headroom",
+        "value": 37.95,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-015",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:15:00Z",
+        "metric": "capacity_headroom",
+        "value": 38.1,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-016",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:20:00Z",
+        "metric": "capacity_headroom",
+        "value": 38.05,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-017",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:25:00Z",
+        "metric": "capacity_headroom",
+        "value": 37.93,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-018",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:30:00Z",
+        "metric": "capacity_headroom",
+        "value": 37.92,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-019",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:35:00Z",
+        "metric": "capacity_headroom",
+        "value": 37.89,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-020",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:40:00Z",
+        "metric": "capacity_headroom",
+        "value": 37.97,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-021",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:45:00Z",
+        "metric": "capacity_headroom",
+        "value": 37.97,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-022",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:50:00Z",
+        "metric": "capacity_headroom",
+        "value": 38.06,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-023",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:55:00Z",
+        "metric": "capacity_headroom",
+        "value": 37.98,
+        "baseline": 52.0,
+        "threshold": 30.0,
+        "unit": "%",
+        "evidence_id": "CAP-024",
+        "change_window": "post-change",
+        "interpretation": "Within expected range"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "CHG-201",
+      "kind": "change",
+      "signal": "planned_isolation",
+      "value": true,
+      "baseline": null,
+      "unit": null,
+      "timestamp": null,
+      "source": "Synthetic generator",
+      "supports": ""
+    },
+    {
+      "evidence_id": "KPI-220",
+      "kind": "service_kpi",
+      "signal": "service_success",
+      "value": 99.0,
+      "baseline": null,
+      "unit": null,
+      "timestamp": null,
+      "source": "Synthetic generator",
+      "supports": ""
+    },
+    {
+      "evidence_id": "CAP-220",
+      "kind": "capacity",
+      "signal": "headroom",
+      "value": 38.0,
+      "baseline": null,
+      "unit": null,
+      "timestamp": null,
+      "source": "Synthetic generator",
+      "supports": ""
+    },
+    {
+      "evidence_id": "CUS-201",
+      "kind": "customer",
+      "signal": "complaints",
+      "value": 0.0,
+      "baseline": null,
+      "unit": null,
+      "timestamp": null,
+      "source": "Synthetic generator",
+      "supports": ""
+    }
+  ],
+  "alarms": [
+    {
+      "id": "ALM-201",
+      "severity": "Info",
+      "text": "Redundancy reduced as planned"
+    }
+  ],
+  "logs": [
+    {
+      "id": "LOG-201",
+      "level": "INFO",
+      "text": "Node isolation approved and completed"
+    }
+  ],
+  "telemetry_events": [],
+  "topology": [
+    {
+      "source": "MSG-NODE-1",
+      "target": "Messaging Service"
+    },
+    {
+      "source": "MSG-NODE-2",
+      "target": "Messaging Service"
+    },
+    {
+      "source": "MSG-NODE-3",
+      "target": "Messaging Service"
+    }
+  ],
+  "services": [
+    "Messaging Service"
+  ],
+  "resources": [
+    "MSG-NODE-1",
+    "MSG-NODE-2",
+    "MSG-NODE-3"
+  ],
+  "incident": {
+    "incident_id": "INC-002",
+    "severity": "Major",
+    "affected_regions": [
+      "Synthetic Central Region"
+    ],
+    "detection_time": "09:42 UTC",
+    "mttd_minutes": 5,
+    "mtta_minutes": 8,
+    "current_mttr_minutes": 167,
+    "incident_commander": "Incident Commander",
+    "workstreams": [
+      "Core",
+      "Transport",
+      "Vendor"
+    ],
+    "workaround": "Approved rollback plan",
+    "communication_cadence": "Every 30 minutes",
+    "restoration_status": "Assessment in progress",
+    "next_escalation": "Operations Manager and Vendor Duty Manager"
+  },
+  "problem": {
+    "incident_count": 14,
+    "signature": "Diameter timeout after nightly database synchronization",
+    "resources": [
+      "UDM-A",
+      "UDM-B"
+    ],
+    "average_restoration_minutes": 41,
+    "known_error_match": "None confirmed",
+    "workaround": "Restart synchronization service",
+    "engineer_hours_monthly": 38,
+    "priority": "Priority 2",
+    "corrective_owner": "Problem Manager",
+    "due_date": "2026-08-15",
+    "recurrence_after_closure": 3,
+    "suspected_product_defect": true,
+    "rca_questions": [
+      "Why do timeouts follow synchronization?",
+      "Which resource limit is exhausted?",
+      "Why does the workaround restore service?"
+    ]
+  },
+  "sla_wla": {
+    "customer_target_minutes": 240,
+    "elapsed_minutes": 167,
+    "remaining_minutes": 73,
+    "l1_status": "Breached by 11 minutes",
+    "l2_status": "At risk",
+    "vendor_status": "Response pending",
+    "recommendation": "Escalate to Operations Manager and Vendor Duty Manager"
+  },
+  "configuration": {
+    "approved_target": "4.3.2",
+    "observed": {
+      "MSG-NODE-1": "isolated",
+      "MSG-NODE-2": "active"
+    },
+    "cmdb_state": "Planned isolation recorded",
+    "last_reconciliation": "2026-07-28 08:30 UTC"
+  },
+  "patch": {
+    "current_version": "4.2.9",
+    "target_version": "4.3.2",
+    "compatibility": "Validated with blocker",
+    "security_urgency": "High",
+    "backup_readiness": "Backup exceeds policy age",
+    "cluster_redundancy": "One node degraded",
+    "capacity_during_upgrade": "31% headroom",
+    "rollback_package": "Not validated",
+    "vendor_coverage": "Unconfirmed",
+    "maintenance_window": "2026-08-02 01:00–03:00 UTC",
+    "known_defects": [
+      "SYN-DEF-17"
+    ],
+    "test_evidence": "Partial",
+    "readiness_score": 68
+  },
+  "automation": {
+    "monthly_transactions": 420,
+    "manual_minutes_per_transaction": 45,
+    "estimated_engineer_hours": 315,
+    "automation_coverage_percent": 70,
+    "engineer_hours_released": 220,
+    "manual_touch_reduction_percent": 70,
+    "expected_mttr_contribution_minutes": 12,
+    "audit_improvement": "Evidence generated consistently",
+    "sla_risk_reduction": "Earlier guardrail visibility",
+    "complexity": "Medium",
+    "operational_risk": "Low with read-only scope",
+    "reversibility": "High",
+    "data_readiness": "Medium",
+    "standardization_readiness": "High",
+    "recommended_phase": "Phase 1: evidence collection and validation"
+  },
+  "security": {
+    "privileged_access_approved": true,
+    "command_allowlist_passed": true,
+    "embedded_credentials_check": true,
+    "segregation_of_duties": true,
+    "audit_logging": true,
+    "rollback_authority": true,
+    "customer_approval": true,
+    "change_approval": true,
+    "critical_violation": false,
+    "data_classification": "Synthetic / Public",
+    "external_data_transfer": false
+  },
+  "mandatory_evidence": [
+    "precheck",
+    "postcheck",
+    "capacity",
+    "topology_approval"
+  ],
+  "present_evidence": [
+    "precheck",
+    "postcheck",
+    "capacity",
+    "topology_approval"
+  ],
+  "expected_classification": "Expected Topology-Driven Traffic Redistribution",
+  "expected_recommendation": "accept_new_baseline"
+}

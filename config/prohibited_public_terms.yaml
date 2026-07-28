@@ -1,0 +1,56 @@
+terms:
+  - interview
+  - interviewer
+  - recruiter
+  - recruitment
+  - candidate
+  - hiring
+  - hiring manager
+  - job
+  - vacancy
+  - career
+  - presentation
+  - presenter
+  - talking point
+  - expected question
+  - strong answer
+  - Ericsson
+  - Operations Domain Manager
+  - "785160"
+  - Ahmed
+  - Hemila
+  - Hamila
+  - Dawoud
+  - Dafer
+  - Máté
+  - Talent Acquisition
+  - STC
+  - 21 years
+  - 90 direct reports
+  - "67%"
+  - Hajj
+  - 30 July 2026
+  - second round
+  - third round
+  - مقابلة
+  - وظيفة
+  - مرشح
+  - توظيف
+  - محاور
+  - مسؤول التوظيف
+  - إريكسون
+  - أحمد
+  - جولة
+  - سيرة
+  - خبرة
+
+excluded_paths:
+  - config/prohibited_public_terms.yaml
+  - .git
+  - .venv
+  - .pytest_cache
+  - .mypy_cache
+  - .ruff_cache
+  - __pycache__
+  - htmlcov
+  - .coverage

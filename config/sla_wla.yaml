@@ -1,0 +1,5 @@
+customer_sla_minutes: 240
+l1_validation_wla_minutes: 30
+l2_diagnosis_wla_minutes: 120
+vendor_response_wla_minutes: 60
+escalation_warning_minutes: 90

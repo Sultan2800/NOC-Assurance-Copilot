@@ -1,0 +1,139 @@
+{
+  "report_type": "vendor_escalation",
+  "title": "Vendor Escalation Pack",
+  "synthetic_data": true,
+  "no_live_network_connection": true,
+  "no_autonomous_network_actions": true,
+  "assessment": {
+    "assessment_id": "ASM-SCN-003",
+    "change_id": "CH-SYN-1003",
+    "classification": "Confirmed Customer-Impacting Service Degradation",
+    "service_impact": "confirmed",
+    "telemetry_status": "degraded",
+    "change_correlation": "high",
+    "severity": "Major",
+    "confidence": 0.883,
+    "recommended_action": "initiate_approved_rollback",
+    "evidence_ids": [
+      "KPI-320",
+      "KPI-321",
+      "TST-320",
+      "CUS-320",
+      "TOP-320",
+      "CHG-320"
+    ],
+    "missing_evidence": [],
+    "contradictory_evidence": [
+      "Healthy node reachability"
+    ],
+    "rule_matches": [
+      "RULE-SVC-002",
+      "RULE-RBK-004"
+    ],
+    "statistical_findings": [
+      "registration_success_rate: median 98.73 \u2192 84.07 (-14.8%), MAD 0.23",
+      "diameter_timeout_rate: median 0.8 \u2192 2.6 (+225.0%), MAD 0.005",
+      "synthetic_test_success: median 100.09 \u2192 0.0 (-100.0%), MAD 0.095",
+      "node_reachability: median 99.95 \u2192 100.32 (+0.4%), MAD 0.21",
+      "customer_complaints: median -0.0 \u2192 16.96 (+100.0%), MAD 0.01"
+    ],
+    "required_approver": "Operations Manager",
+    "next_steps": [
+      "Initiate the approved rollback plan after human approval",
+      "Declare a simulated Major Incident",
+      "Freeze unrelated changes",
+      "Escalate to Core, Transport, and Vendor Support"
+    ],
+    "blockers": [],
+    "confidence_breakdown": {
+      "evidence_completeness": 1.0,
+      "independent_signals": 1.0,
+      "analytics_rule_agreement": 1.0,
+      "resource_match": 1.0,
+      "temporal_proximity": 1.0,
+      "data_quality": 0.75,
+      "customer_signal": 1.0,
+      "topology_consistency": 1.0,
+      "contradiction_penalty": 0.08,
+      "total": 0.883
+    }
+  },
+  "content": {
+    "synthetic_data": true,
+    "business_impact": "Confirmed Customer-Impacting Service Degradation",
+    "affected_services": [
+      "Registration Service",
+      "Session Service"
+    ],
+    "affected_regions": [
+      "Synthetic Central Region"
+    ],
+    "severity": "Major",
+    "sla_exposure": {
+      "customer_target_minutes": 240,
+      "elapsed_minutes": 167,
+      "remaining_minutes": 73,
+      "l1_status": "Breached by 11 minutes",
+      "l2_status": "At risk",
+      "vendor_status": "Response pending",
+      "recommendation": "Escalate to Operations Manager and Vendor Duty Manager"
+    },
+    "timeline": {
+      "change_start": "2026-07-28T09:50:00+00:00",
+      "detection": "09:42 UTC"
+    },
+    "recent_changes": [
+      "CH-SYN-1003"
+    ],
+    "logs": [
+      {
+        "id": "LOG-301",
+        "level": "INFO",
+        "text": "Execution script returned Successful"
+      },
+      {
+        "id": "LOG-302",
+        "level": "ERROR",
+        "text": "Synthetic registration test failed"
+      }
+    ],
+    "alarms": [
+      {
+        "id": "ALM-301",
+        "severity": "Critical",
+        "text": "Registration guardrail breached"
+      },
+      {
+        "id": "ALM-302",
+        "severity": "Major",
+        "text": "Diameter timeout rate elevated"
+      }
+    ],
+    "software_versions": {
+      "CORE-ROUTER-2": "routing-v43"
+    },
+    "configuration_versions": {
+      "approved_target": "4.3.2",
+      "observed": {
+        "CORE-ROUTER-2": "routing-v43"
+      },
+      "cmdb_state": "routing-v43",
+      "last_reconciliation": "2026-07-28 08:30 UTC"
+    },
+    "troubleshooting_completed": [
+      "Pre-check",
+      "Post-check",
+      "Synthetic service test"
+    ],
+    "workaround_status": "Approved rollback plan",
+    "requested_vendor_action": "Analyze supplied synthetic evidence and identify next diagnostics",
+    "required_response_time": "Per vendor WLA; response currently pending",
+    "owner": "Vendor Manager",
+    "vendor_acknowledgment": "Pending",
+    "vendor_defect_id": "Not assigned",
+    "eta": "Pending vendor acknowledgment",
+    "escalation_level": "Duty Manager",
+    "missing_evidence_requested": []
+  },
+  "disclaimer": "Synthetic demonstration data only. This report is not an operational record and no live network action was performed."
+}

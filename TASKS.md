@@ -1,0 +1,25 @@
+# Executable Delivery Checklist
+
+- [x] Inspect workspace, Git state, remote, branch, and existing files.
+- [x] Clone the empty source repository on `main`.
+- [x] Create project context, task checklist, and decision log.
+- [x] Define typed operational models and external rule configuration.
+- [x] Build reproducible synthetic scenarios and supporting datasets.
+- [x] Write core-engine tests before engine implementation.
+- [x] Implement data quality, statistics, correlation, rules, and confidence.
+- [x] Implement SLA/WLA, problem, configuration, patch, and value engines.
+- [x] Implement human approval, segregation of duties, state, and append-only audit.
+- [x] Implement offline and optional OpenAI-compatible explanation providers.
+- [x] Implement eight report/export types and safe filenames.
+- [x] Implement centralized hints and reusable UI components.
+- [x] Implement exactly five connected Streamlit pages.
+- [x] Add operational guidance, calculation details, and chart hover evidence.
+- [x] Add Windows scripts and Streamlit deployment configuration.
+- [x] Complete architecture, logic, governance, capability traceability, and deployment docs.
+- [x] Generate ready-made sample outputs.
+- [x] Pass unit, integration, UI, coverage, Ruff, format, and mypy checks.
+- [x] Verify Streamlit startup, all scenarios, reset, offline fallback, and clean deployment.
+- [x] Review for secrets, real data, proprietary identifiers, placeholders, and unsafe claims.
+- [x] Add and pass the permanent repository privacy gate.
+- [ ] Commit valid files and push `main`.
+- [ ] Deploy or document only the unavoidable final authentication step.

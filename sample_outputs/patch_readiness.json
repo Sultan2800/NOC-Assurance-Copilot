@@ -1,0 +1,79 @@
+{
+  "report_type": "patch_readiness",
+  "title": "Patch Readiness Report",
+  "synthetic_data": true,
+  "no_live_network_connection": true,
+  "no_autonomous_network_actions": true,
+  "assessment": {
+    "assessment_id": "ASM-SCN-003",
+    "change_id": "CH-SYN-1003",
+    "classification": "Confirmed Customer-Impacting Service Degradation",
+    "service_impact": "confirmed",
+    "telemetry_status": "degraded",
+    "change_correlation": "high",
+    "severity": "Major",
+    "confidence": 0.883,
+    "recommended_action": "initiate_approved_rollback",
+    "evidence_ids": [
+      "KPI-320",
+      "KPI-321",
+      "TST-320",
+      "CUS-320",
+      "TOP-320",
+      "CHG-320"
+    ],
+    "missing_evidence": [],
+    "contradictory_evidence": [
+      "Healthy node reachability"
+    ],
+    "rule_matches": [
+      "RULE-SVC-002",
+      "RULE-RBK-004"
+    ],
+    "statistical_findings": [
+      "registration_success_rate: median 98.73 \u2192 84.07 (-14.8%), MAD 0.23",
+      "diameter_timeout_rate: median 0.8 \u2192 2.6 (+225.0%), MAD 0.005",
+      "synthetic_test_success: median 100.09 \u2192 0.0 (-100.0%), MAD 0.095",
+      "node_reachability: median 99.95 \u2192 100.32 (+0.4%), MAD 0.21",
+      "customer_complaints: median -0.0 \u2192 16.96 (+100.0%), MAD 0.01"
+    ],
+    "required_approver": "Operations Manager",
+    "next_steps": [
+      "Initiate the approved rollback plan after human approval",
+      "Declare a simulated Major Incident",
+      "Freeze unrelated changes",
+      "Escalate to Core, Transport, and Vendor Support"
+    ],
+    "blockers": [],
+    "confidence_breakdown": {
+      "evidence_completeness": 1.0,
+      "independent_signals": 1.0,
+      "analytics_rule_agreement": 1.0,
+      "resource_match": 1.0,
+      "temporal_proximity": 1.0,
+      "data_quality": 0.75,
+      "customer_signal": 1.0,
+      "topology_consistency": 1.0,
+      "contradiction_penalty": 0.08,
+      "total": 0.883
+    }
+  },
+  "content": {
+    "current_version": "4.2.9",
+    "target_version": "4.3.2",
+    "compatibility": "Validated with blocker",
+    "security_urgency": "High",
+    "backup_readiness": "Backup exceeds policy age",
+    "cluster_redundancy": "One node degraded",
+    "capacity_during_upgrade": "31% headroom",
+    "rollback_package": "Not validated",
+    "vendor_coverage": "Unconfirmed",
+    "maintenance_window": "2026-08-02 01:00\u201303:00 UTC",
+    "known_defects": [
+      "SYN-DEF-17"
+    ],
+    "test_evidence": "Partial",
+    "readiness_score": 68
+  },
+  "disclaimer": "Synthetic demonstration data only. This report is not an operational record and no live network action was performed."
+}

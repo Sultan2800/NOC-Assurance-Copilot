@@ -1,0 +1,8 @@
+{
+  "seed": 20260730,
+  "scenarios": [
+    "scn-001.json",
+    "scn-002.json",
+    "scn-003.json"
+  ]
+}

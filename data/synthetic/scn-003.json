@@ -1,0 +1,1602 @@
+{
+  "scenario_id": "SCN-003",
+  "name": "Scenario 3 — Confirmed Service Degradation Requiring Rollback",
+  "short_name": "3 · Service Degradation",
+  "purpose": "Show that successful execution does not prove service success.",
+  "change": {
+    "change_id": "CH-SYN-1003",
+    "change_type": "Synthetic routing-configuration update",
+    "scope": "IMS/Core-like session-routing path",
+    "affected_services": [
+      "Registration Service",
+      "Session Service"
+    ],
+    "affected_resources": [
+      "CORE-ROUTER-2",
+      "SESSION-SVC-01",
+      "AUTH-SVC-02"
+    ],
+    "domain": "IMS / Core",
+    "classification": "Major",
+    "risk_level": "High",
+    "planned_start": "2026-07-28T09:50:00Z",
+    "planned_end": "2026-07-28T10:20:00Z",
+    "implementation_status": "Script successful",
+    "precheck_status": "Passed",
+    "postcheck_status": "Failed service guardrail",
+    "rollback_plan_validated": true,
+    "planned_topology_change": false,
+    "requester_role": "L2 Engineer"
+  },
+  "kpis": {
+    "Registration Success": [
+      {
+        "timestamp": "2026-07-28T09:00:00Z",
+        "metric": "registration_success_rate",
+        "value": 98.74,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-001",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:05:00Z",
+        "metric": "registration_success_rate",
+        "value": 98.95,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-002",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:10:00Z",
+        "metric": "registration_success_rate",
+        "value": 98.54,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-003",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:15:00Z",
+        "metric": "registration_success_rate",
+        "value": 98.4,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-004",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:20:00Z",
+        "metric": "registration_success_rate",
+        "value": 98.33,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-005",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:25:00Z",
+        "metric": "registration_success_rate",
+        "value": 98.76,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-006",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:30:00Z",
+        "metric": "registration_success_rate",
+        "value": 99.07,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-007",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:35:00Z",
+        "metric": "registration_success_rate",
+        "value": 98.98,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-008",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:40:00Z",
+        "metric": "registration_success_rate",
+        "value": 98.32,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-009",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:45:00Z",
+        "metric": "registration_success_rate",
+        "value": 98.73,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-010",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:50:00Z",
+        "metric": "registration_success_rate",
+        "value": 99.03,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-011",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:55:00Z",
+        "metric": "registration_success_rate",
+        "value": 98.99,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-012",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:00:00Z",
+        "metric": "registration_success_rate",
+        "value": 83.74,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-013",
+        "change_window": "change-window",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:05:00Z",
+        "metric": "registration_success_rate",
+        "value": 83.5,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-014",
+        "change_window": "change-window",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:10:00Z",
+        "metric": "registration_success_rate",
+        "value": 84.2,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-015",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:15:00Z",
+        "metric": "registration_success_rate",
+        "value": 84.07,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-016",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:20:00Z",
+        "metric": "registration_success_rate",
+        "value": 84.19,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-017",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:25:00Z",
+        "metric": "registration_success_rate",
+        "value": 84.06,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-018",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:30:00Z",
+        "metric": "registration_success_rate",
+        "value": 84.14,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-019",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:35:00Z",
+        "metric": "registration_success_rate",
+        "value": 84.08,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-020",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:40:00Z",
+        "metric": "registration_success_rate",
+        "value": 84.07,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-021",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:45:00Z",
+        "metric": "registration_success_rate",
+        "value": 83.42,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-022",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:50:00Z",
+        "metric": "registration_success_rate",
+        "value": 83.84,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-023",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:55:00Z",
+        "metric": "registration_success_rate",
+        "value": 84.25,
+        "baseline": 98.7,
+        "threshold": 95.0,
+        "unit": "%",
+        "evidence_id": "KPI-024",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      }
+    ],
+    "Diameter Timeout": [
+      {
+        "timestamp": "2026-07-28T09:00:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 0.79,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-001",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:05:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 0.8,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-002",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:10:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 0.81,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-003",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:15:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 0.81,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-004",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:20:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 0.8,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-005",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:25:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 0.8,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-006",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:30:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 0.8,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-007",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:35:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 0.79,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-008",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:40:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 0.82,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-009",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:45:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 0.8,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-010",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:50:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 0.81,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-011",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:55:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 0.79,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-012",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:00:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 2.61,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-013",
+        "change_window": "change-window",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:05:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 2.62,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-014",
+        "change_window": "change-window",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:10:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 2.62,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-015",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:15:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 2.59,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-016",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:20:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 2.6,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-017",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:25:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 2.6,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-018",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:30:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 2.59,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-019",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:35:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 2.59,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-020",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:40:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 2.61,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-021",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:45:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 2.6,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-022",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:50:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 2.59,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-023",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:55:00Z",
+        "metric": "diameter_timeout_rate",
+        "value": 2.62,
+        "baseline": 0.8,
+        "threshold": 2.0,
+        "unit": "%",
+        "evidence_id": "KPI-024",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      }
+    ],
+    "Synthetic Service Test": [
+      {
+        "timestamp": "2026-07-28T09:00:00Z",
+        "metric": "synthetic_test_success",
+        "value": 100.18,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-001",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:05:00Z",
+        "metric": "synthetic_test_success",
+        "value": 100.11,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-002",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:10:00Z",
+        "metric": "synthetic_test_success",
+        "value": 100.3,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-003",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:15:00Z",
+        "metric": "synthetic_test_success",
+        "value": 99.99,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-004",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:20:00Z",
+        "metric": "synthetic_test_success",
+        "value": 100.18,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-005",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:25:00Z",
+        "metric": "synthetic_test_success",
+        "value": 99.71,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-006",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:30:00Z",
+        "metric": "synthetic_test_success",
+        "value": 100.08,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-007",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:35:00Z",
+        "metric": "synthetic_test_success",
+        "value": 100.11,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-008",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:40:00Z",
+        "metric": "synthetic_test_success",
+        "value": 99.93,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-009",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:45:00Z",
+        "metric": "synthetic_test_success",
+        "value": 99.68,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-010",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:50:00Z",
+        "metric": "synthetic_test_success",
+        "value": 100.09,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-011",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:55:00Z",
+        "metric": "synthetic_test_success",
+        "value": 99.49,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-012",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:00:00Z",
+        "metric": "synthetic_test_success",
+        "value": -0.02,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-013",
+        "change_window": "change-window",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:05:00Z",
+        "metric": "synthetic_test_success",
+        "value": 0.01,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-014",
+        "change_window": "change-window",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:10:00Z",
+        "metric": "synthetic_test_success",
+        "value": -0.0,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-015",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:15:00Z",
+        "metric": "synthetic_test_success",
+        "value": 0.01,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-016",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:20:00Z",
+        "metric": "synthetic_test_success",
+        "value": 0.0,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-017",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:25:00Z",
+        "metric": "synthetic_test_success",
+        "value": -0.01,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-018",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:30:00Z",
+        "metric": "synthetic_test_success",
+        "value": -0.01,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-019",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:35:00Z",
+        "metric": "synthetic_test_success",
+        "value": -0.01,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-020",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:40:00Z",
+        "metric": "synthetic_test_success",
+        "value": -0.0,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-021",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:45:00Z",
+        "metric": "synthetic_test_success",
+        "value": -0.0,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-022",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:50:00Z",
+        "metric": "synthetic_test_success",
+        "value": 0.0,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-023",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:55:00Z",
+        "metric": "synthetic_test_success",
+        "value": -0.0,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TST-024",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      }
+    ],
+    "Node Reachability": [
+      {
+        "timestamp": "2026-07-28T09:00:00Z",
+        "metric": "node_reachability",
+        "value": 99.68,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-001",
+        "change_window": "pre-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T09:05:00Z",
+        "metric": "node_reachability",
+        "value": 100.33,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-002",
+        "change_window": "pre-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T09:10:00Z",
+        "metric": "node_reachability",
+        "value": 99.8,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-003",
+        "change_window": "pre-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T09:15:00Z",
+        "metric": "node_reachability",
+        "value": 99.94,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-004",
+        "change_window": "pre-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T09:20:00Z",
+        "metric": "node_reachability",
+        "value": 100.01,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-005",
+        "change_window": "pre-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T09:25:00Z",
+        "metric": "node_reachability",
+        "value": 99.96,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-006",
+        "change_window": "pre-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T09:30:00Z",
+        "metric": "node_reachability",
+        "value": 100.28,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-007",
+        "change_window": "pre-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T09:35:00Z",
+        "metric": "node_reachability",
+        "value": 100.59,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-008",
+        "change_window": "pre-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T09:40:00Z",
+        "metric": "node_reachability",
+        "value": 99.57,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-009",
+        "change_window": "pre-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T09:45:00Z",
+        "metric": "node_reachability",
+        "value": 99.87,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-010",
+        "change_window": "pre-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T09:50:00Z",
+        "metric": "node_reachability",
+        "value": 100.04,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-011",
+        "change_window": "change-window",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T09:55:00Z",
+        "metric": "node_reachability",
+        "value": 99.93,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-012",
+        "change_window": "change-window",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:00:00Z",
+        "metric": "node_reachability",
+        "value": 100.07,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-013",
+        "change_window": "change-window",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:05:00Z",
+        "metric": "node_reachability",
+        "value": 99.79,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-014",
+        "change_window": "change-window",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:10:00Z",
+        "metric": "node_reachability",
+        "value": 100.45,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-015",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:15:00Z",
+        "metric": "node_reachability",
+        "value": 99.79,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-016",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:20:00Z",
+        "metric": "node_reachability",
+        "value": 100.35,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-017",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:25:00Z",
+        "metric": "node_reachability",
+        "value": 100.15,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-018",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:30:00Z",
+        "metric": "node_reachability",
+        "value": 100.53,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-019",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:35:00Z",
+        "metric": "node_reachability",
+        "value": 100.23,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-020",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:40:00Z",
+        "metric": "node_reachability",
+        "value": 100.29,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-021",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:45:00Z",
+        "metric": "node_reachability",
+        "value": 100.23,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-022",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:50:00Z",
+        "metric": "node_reachability",
+        "value": 100.56,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-023",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:55:00Z",
+        "metric": "node_reachability",
+        "value": 100.39,
+        "baseline": 100.0,
+        "threshold": 99.0,
+        "unit": "%",
+        "evidence_id": "TOP-024",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      }
+    ],
+    "Customer Complaints": [
+      {
+        "timestamp": "2026-07-28T09:00:00Z",
+        "metric": "customer_complaints",
+        "value": -0.0,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-001",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:05:00Z",
+        "metric": "customer_complaints",
+        "value": -0.0,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-002",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:10:00Z",
+        "metric": "customer_complaints",
+        "value": 0.01,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-003",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:15:00Z",
+        "metric": "customer_complaints",
+        "value": 0.02,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-004",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:20:00Z",
+        "metric": "customer_complaints",
+        "value": 0.01,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-005",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:25:00Z",
+        "metric": "customer_complaints",
+        "value": -0.02,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-006",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:30:00Z",
+        "metric": "customer_complaints",
+        "value": -0.01,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-007",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:35:00Z",
+        "metric": "customer_complaints",
+        "value": -0.01,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-008",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:40:00Z",
+        "metric": "customer_complaints",
+        "value": -0.0,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-009",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:45:00Z",
+        "metric": "customer_complaints",
+        "value": -0.02,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-010",
+        "change_window": "pre-change",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:50:00Z",
+        "metric": "customer_complaints",
+        "value": 0.0,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-011",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T09:55:00Z",
+        "metric": "customer_complaints",
+        "value": -0.0,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-012",
+        "change_window": "change-window",
+        "interpretation": "Within expected range"
+      },
+      {
+        "timestamp": "2026-07-28T10:00:00Z",
+        "metric": "customer_complaints",
+        "value": 17.03,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-013",
+        "change_window": "change-window",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:05:00Z",
+        "metric": "customer_complaints",
+        "value": 17.0,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-014",
+        "change_window": "change-window",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:10:00Z",
+        "metric": "customer_complaints",
+        "value": 17.09,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-015",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:15:00Z",
+        "metric": "customer_complaints",
+        "value": 16.95,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-016",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:20:00Z",
+        "metric": "customer_complaints",
+        "value": 16.97,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-017",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:25:00Z",
+        "metric": "customer_complaints",
+        "value": 16.94,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-018",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:30:00Z",
+        "metric": "customer_complaints",
+        "value": 16.95,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-019",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:35:00Z",
+        "metric": "customer_complaints",
+        "value": 16.92,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-020",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:40:00Z",
+        "metric": "customer_complaints",
+        "value": 16.99,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-021",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:45:00Z",
+        "metric": "customer_complaints",
+        "value": 17.07,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-022",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:50:00Z",
+        "metric": "customer_complaints",
+        "value": 16.96,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-023",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      },
+      {
+        "timestamp": "2026-07-28T10:55:00Z",
+        "metric": "customer_complaints",
+        "value": 17.05,
+        "baseline": 0.0,
+        "threshold": 5.0,
+        "unit": "count",
+        "evidence_id": "CUS-024",
+        "change_window": "post-change",
+        "interpretation": "Guardrail breached"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "KPI-320",
+      "kind": "service_kpi",
+      "signal": "registration_success_rate",
+      "value": 84.0,
+      "baseline": 98.7,
+      "unit": "%",
+      "timestamp": null,
+      "source": "Synthetic generator",
+      "supports": ""
+    },
+    {
+      "evidence_id": "KPI-321",
+      "kind": "service_kpi",
+      "signal": "diameter_timeout_rate",
+      "value": 2.6,
+      "baseline": 0.8,
+      "unit": "%",
+      "timestamp": null,
+      "source": "Synthetic generator",
+      "supports": ""
+    },
+    {
+      "evidence_id": "TST-320",
+      "kind": "synthetic_test",
+      "signal": "service_test",
+      "value": false,
+      "baseline": null,
+      "unit": null,
+      "timestamp": null,
+      "source": "Synthetic generator",
+      "supports": ""
+    },
+    {
+      "evidence_id": "CUS-320",
+      "kind": "customer",
+      "signal": "complaints",
+      "value": 17.0,
+      "baseline": null,
+      "unit": null,
+      "timestamp": null,
+      "source": "Synthetic generator",
+      "supports": ""
+    },
+    {
+      "evidence_id": "TOP-320",
+      "kind": "reachability",
+      "signal": "nodes_reachable",
+      "value": true,
+      "baseline": null,
+      "unit": null,
+      "timestamp": null,
+      "source": "Synthetic generator",
+      "supports": ""
+    },
+    {
+      "evidence_id": "CHG-320",
+      "kind": "change",
+      "signal": "resource_scope_match",
+      "value": true,
+      "baseline": null,
+      "unit": null,
+      "timestamp": null,
+      "source": "Synthetic generator",
+      "supports": ""
+    }
+  ],
+  "alarms": [
+    {
+      "id": "ALM-301",
+      "severity": "Critical",
+      "text": "Registration guardrail breached"
+    },
+    {
+      "id": "ALM-302",
+      "severity": "Major",
+      "text": "Diameter timeout rate elevated"
+    }
+  ],
+  "logs": [
+    {
+      "id": "LOG-301",
+      "level": "INFO",
+      "text": "Execution script returned Successful"
+    },
+    {
+      "id": "LOG-302",
+      "level": "ERROR",
+      "text": "Synthetic registration test failed"
+    }
+  ],
+  "telemetry_events": [],
+  "topology": [
+    {
+      "source": "CORE-ROUTER-2",
+      "target": "SESSION-SVC-01"
+    },
+    {
+      "source": "SESSION-SVC-01",
+      "target": "Registration Service"
+    },
+    {
+      "source": "AUTH-SVC-02",
+      "target": "Registration Service"
+    }
+  ],
+  "services": [
+    "Registration Service",
+    "Session Service"
+  ],
+  "resources": [
+    "CORE-ROUTER-2",
+    "SESSION-SVC-01",
+    "AUTH-SVC-02"
+  ],
+  "incident": {
+    "incident_id": "INC-003",
+    "severity": "Major",
+    "affected_regions": [
+      "Synthetic Central Region"
+    ],
+    "detection_time": "09:42 UTC",
+    "mttd_minutes": 5,
+    "mtta_minutes": 8,
+    "current_mttr_minutes": 167,
+    "incident_commander": "Incident Commander",
+    "workstreams": [
+      "Core",
+      "Transport",
+      "Vendor"
+    ],
+    "workaround": "Approved rollback plan",
+    "communication_cadence": "Every 30 minutes",
+    "restoration_status": "Assessment in progress",
+    "next_escalation": "Operations Manager and Vendor Duty Manager"
+  },
+  "problem": {
+    "incident_count": 14,
+    "signature": "Diameter timeout after nightly database synchronization",
+    "resources": [
+      "UDM-A",
+      "UDM-B"
+    ],
+    "average_restoration_minutes": 41,
+    "known_error_match": "None confirmed",
+    "workaround": "Restart synchronization service",
+    "engineer_hours_monthly": 38,
+    "priority": "Priority 2",
+    "corrective_owner": "Problem Manager",
+    "due_date": "2026-08-15",
+    "recurrence_after_closure": 3,
+    "suspected_product_defect": true,
+    "rca_questions": [
+      "Why do timeouts follow synchronization?",
+      "Which resource limit is exhausted?",
+      "Why does the workaround restore service?"
+    ]
+  },
+  "sla_wla": {
+    "customer_target_minutes": 240,
+    "elapsed_minutes": 167,
+    "remaining_minutes": 73,
+    "l1_status": "Breached by 11 minutes",
+    "l2_status": "At risk",
+    "vendor_status": "Response pending",
+    "recommendation": "Escalate to Operations Manager and Vendor Duty Manager"
+  },
+  "configuration": {
+    "approved_target": "4.3.2",
+    "observed": {
+      "CORE-ROUTER-2": "routing-v43"
+    },
+    "cmdb_state": "routing-v43",
+    "last_reconciliation": "2026-07-28 08:30 UTC"
+  },
+  "patch": {
+    "current_version": "4.2.9",
+    "target_version": "4.3.2",
+    "compatibility": "Validated with blocker",
+    "security_urgency": "High",
+    "backup_readiness": "Backup exceeds policy age",
+    "cluster_redundancy": "One node degraded",
+    "capacity_during_upgrade": "31% headroom",
+    "rollback_package": "Not validated",
+    "vendor_coverage": "Unconfirmed",
+    "maintenance_window": "2026-08-02 01:00–03:00 UTC",
+    "known_defects": [
+      "SYN-DEF-17"
+    ],
+    "test_evidence": "Partial",
+    "readiness_score": 68
+  },
+  "automation": {
+    "monthly_transactions": 420,
+    "manual_minutes_per_transaction": 45,
+    "estimated_engineer_hours": 315,
+    "automation_coverage_percent": 70,
+    "engineer_hours_released": 220,
+    "manual_touch_reduction_percent": 70,
+    "expected_mttr_contribution_minutes": 12,
+    "audit_improvement": "Evidence generated consistently",
+    "sla_risk_reduction": "Earlier guardrail visibility",
+    "complexity": "Medium",
+    "operational_risk": "Low with read-only scope",
+    "reversibility": "High",
+    "data_readiness": "Medium",
+    "standardization_readiness": "High",
+    "recommended_phase": "Phase 1: evidence collection and validation"
+  },
+  "security": {
+    "privileged_access_approved": true,
+    "command_allowlist_passed": true,
+    "embedded_credentials_check": true,
+    "segregation_of_duties": true,
+    "audit_logging": true,
+    "rollback_authority": true,
+    "customer_approval": true,
+    "change_approval": true,
+    "critical_violation": false,
+    "data_classification": "Synthetic / Public",
+    "external_data_transfer": false
+  },
+  "mandatory_evidence": [
+    "precheck",
+    "postcheck",
+    "service_test",
+    "rollback_plan",
+    "customer_signal"
+  ],
+  "present_evidence": [
+    "precheck",
+    "postcheck",
+    "service_test",
+    "rollback_plan",
+    "customer_signal"
+  ],
+  "expected_classification": "Confirmed Customer-Impacting Service Degradation",
+  "expected_recommendation": "initiate_approved_rollback"
+}

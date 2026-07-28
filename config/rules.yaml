@@ -1,0 +1,13 @@
+rules:
+  - id: RULE-OBS-001
+    statement: Missing performance statistics alone do not trigger rollback.
+  - id: RULE-SVC-002
+    statement: Healthy reachability does not override degraded service indicators.
+  - id: RULE-CHG-003
+    statement: Mandatory evidence and configuration reconciliation are required for closure.
+  - id: RULE-RBK-004
+    statement: Confirmed impact, high change correlation, and guardrail breach recommend rollback.
+  - id: RULE-NRM-005
+    statement: Planned redistribution with stable success and capacity is a new normal.
+  - id: RULE-GOV-006
+    statement: Critical security, approval, and segregation violations block action.
