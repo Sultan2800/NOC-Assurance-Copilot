@@ -64,16 +64,19 @@
     "compatibility": "Validated with blocker",
     "security_urgency": "High",
     "backup_readiness": "Backup exceeds policy age",
+    "backup_fresh": false,
     "cluster_redundancy": "One node degraded",
+    "degraded_node": true,
     "capacity_during_upgrade": "31% headroom",
     "rollback_package": "Not validated",
+    "rollback_validated": false,
     "vendor_coverage": "Unconfirmed",
+    "vendor_coverage_confirmed": false,
     "maintenance_window": "2026-08-02 01:00\u201303:00 UTC",
     "known_defects": [
       "SYN-DEF-17"
     ],
-    "test_evidence": "Partial",
-    "readiness_score": 68
+    "test_evidence": "Partial"
   },
   "disclaimer": "Synthetic demonstration data only. This report is not an operational record and no live network action was performed."
 }

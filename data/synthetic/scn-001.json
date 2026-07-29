@@ -1180,24 +1180,24 @@
   ],
   "incident": {
     "incident_id": "INC-001",
-    "severity": "Major",
+    "severity": "Minor",
+    "status": "Under observation",
+    "declared": false,
     "affected_regions": [
       "Synthetic Central Region"
     ],
     "detection_time": "09:42 UTC",
     "mttd_minutes": 5,
     "mtta_minutes": 8,
-    "current_mttr_minutes": 167,
-    "incident_commander": "Incident Commander",
+    "current_mttr_minutes": 22,
+    "incident_commander": "L2 Engineer",
     "workstreams": [
-      "Core",
-      "Transport",
-      "Vendor"
+      "Telemetry"
     ],
-    "workaround": "Approved rollback plan",
-    "communication_cadence": "Every 30 minutes",
-    "restoration_status": "Assessment in progress",
-    "next_escalation": "Operations Manager and Vendor Duty Manager"
+    "workaround": "Not required; service unaffected",
+    "communication_cadence": "Not activated",
+    "restoration_status": "Service unaffected; telemetry collection recovering",
+    "next_escalation": "None required while service indicators stay healthy"
   },
   "problem": {
     "incident_count": 14,
@@ -1223,39 +1223,41 @@
   },
   "sla_wla": {
     "customer_target_minutes": 240,
-    "elapsed_minutes": 167,
-    "remaining_minutes": 73,
-    "l1_status": "Breached by 11 minutes",
-    "l2_status": "At risk",
-    "vendor_status": "Response pending",
-    "recommendation": "Escalate to Operations Manager and Vendor Duty Manager"
+    "elapsed_minutes": 35,
+    "remaining_minutes": 205,
+    "l1_breached": false,
+    "l1_status": "Within target",
+    "l2_status": "Within target",
+    "vendor_status": "Not engaged",
+    "vendor_engaged": false
   },
   "configuration": {
     "approved_target": "4.3.2",
     "observed": {
-      "NODE-A": "4.3.2",
-      "NODE-B": "4.3.2",
-      "NODE-C": "4.2.9"
+      "SUBDB-A": "4.3.2",
+      "SUBDB-B": "4.3.2",
+      "AUTH-SVC-01": "4.2.9"
     },
-    "cmdb_state": "All nodes 4.2.9",
+    "cmdb_state": "All nodes 4.3.2",
     "last_reconciliation": "2026-07-28 08:30 UTC"
   },
   "patch": {
     "current_version": "4.2.9",
     "target_version": "4.3.2",
-    "compatibility": "Validated with blocker",
-    "security_urgency": "High",
-    "backup_readiness": "Backup exceeds policy age",
-    "cluster_redundancy": "One node degraded",
-    "capacity_during_upgrade": "31% headroom",
-    "rollback_package": "Not validated",
-    "vendor_coverage": "Unconfirmed",
+    "compatibility": "Validated",
+    "security_urgency": "Medium",
+    "backup_readiness": "Within policy age",
+    "backup_fresh": true,
+    "cluster_redundancy": "Full redundancy available",
+    "degraded_node": false,
+    "capacity_during_upgrade": "46% headroom",
+    "rollback_package": "Validated",
+    "rollback_validated": true,
+    "vendor_coverage": "Confirmed",
+    "vendor_coverage_confirmed": true,
     "maintenance_window": "2026-08-02 01:00–03:00 UTC",
-    "known_defects": [
-      "SYN-DEF-17"
-    ],
-    "test_evidence": "Partial",
-    "readiness_score": 68
+    "known_defects": [],
+    "test_evidence": "Complete"
   },
   "automation": {
     "monthly_transactions": 420,

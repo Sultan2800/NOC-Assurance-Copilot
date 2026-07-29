@@ -7,10 +7,11 @@ import json
 import re
 from collections.abc import Iterable
 from typing import Any
+from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
@@ -79,6 +80,15 @@ def build_vendor_payload(scenario: Scenario, assessment: Assessment) -> dict[str
     }
 
 
+def _audit_summary(record: AuditRecord) -> str:
+    """Readable audit line; a model repr must never reach an evidence pack."""
+    sequence = f"#{record.sequence} · " if record.sequence is not None else ""
+    return (
+        f"{sequence}{record.timestamp:%Y-%m-%d %H:%M UTC} · {record.user_role} · "
+        f"{record.selected_action.replace('_', ' ').title()} · {record.approval_status}"
+    )
+
+
 def _payload(
     report_type: str,
     scenario: Scenario,
@@ -87,6 +97,7 @@ def _payload(
 ) -> dict[str, Any]:
     if report_type not in REPORT_TYPES:
         raise ValueError(f"Unsupported report type: {report_type}")
+    records = list(audit)
     sections: dict[str, Any] = {
         "change_assurance": {
             "executive_summary": assessment.classification,
@@ -101,7 +112,7 @@ def _payload(
             "telemetry_quality": assessment.telemetry_status,
             "rule_matches": assessment.rule_matches,
             "ai_explanation": "Explanation is generated separately; decision remains deterministic",
-            "human_decision": list(audit),
+            "human_decision": [_audit_summary(record) for record in records] or ["No human decision recorded"],
             "post_action_verification": "No live action occurred",
         },
         "vendor_escalation": build_vendor_payload(scenario, assessment),
@@ -110,7 +121,7 @@ def _payload(
         "patch_readiness": scenario.patch,
         "configuration_reconciliation": scenario.configuration,
         "transformation_value": scenario.automation,
-        "audit_export": {"records": list(audit)},
+        "audit_export": {"records": [record.model_dump(mode="json") for record in records]},
     }
     return {
         "report_type": report_type,
@@ -136,6 +147,21 @@ def build_json_report(
     return json.dumps(_payload(report_type, scenario, assessment, audit), indent=2, default=str)
 
 
+def _stringify(value: Any) -> str:
+    """Render nested synthetic values as readable text rather than Python reprs."""
+    if hasattr(value, "model_dump"):
+        value = value.model_dump(mode="json")
+    if isinstance(value, bool):
+        return "Yes" if value else "No"
+    if isinstance(value, dict):
+        return " · ".join(f"{str(key).replace('_', ' ')}: {_stringify(item)}" for key, item in value.items()) or "None"
+    if isinstance(value, list):
+        return "; ".join(_stringify(item) for item in value) or "None"
+    if value is None:
+        return "None"
+    return str(value)
+
+
 def _flatten(prefix: str, value: Any) -> list[list[str]]:
     rows: list[list[str]] = []
     if hasattr(value, "model_dump"):
@@ -143,10 +169,8 @@ def _flatten(prefix: str, value: Any) -> list[list[str]]:
     if isinstance(value, dict):
         for key, item in value.items():
             rows.extend(_flatten(f"{prefix} / {key}" if prefix else str(key), item))
-    elif isinstance(value, list):
-        rows.append([prefix, ", ".join(str(item) for item in value) or "None"])
     else:
-        rows.append([prefix, str(value)])
+        rows.append([prefix.replace("_", " "), _stringify(value)])
     return rows
 
 
@@ -185,7 +209,12 @@ def build_pdf_report(
         ),
         Spacer(1, 4 * mm),
     ]
-    rows = [["Field", "Synthetic value"]] + _flatten("", payload["content"])
+    cell = ParagraphStyle("EvidenceCell", parent=styles["BodyText"], fontSize=7, leading=9, spaceAfter=0)
+    header = ParagraphStyle("EvidenceHeader", parent=cell, textColor=colors.white)
+    rows = [[Paragraph("Field", header), Paragraph("Synthetic value", header)]] + [
+        [Paragraph(escape(field), cell), Paragraph(escape(value), cell)]
+        for field, value in _flatten("", payload["content"])
+    ]
     table = Table(rows, colWidths=[60 * mm, 110 * mm], repeatRows=1)
     table.setStyle(
         TableStyle(
@@ -203,11 +232,11 @@ def build_pdf_report(
     story.append(
         Table(
             [
-                ["Evidence IDs", ", ".join(assessment.evidence_ids)],
-                ["Rules", ", ".join(assessment.rule_matches)],
+                [Paragraph("Evidence IDs", cell), Paragraph(escape(", ".join(assessment.evidence_ids)), cell)],
+                [Paragraph("Rules", cell), Paragraph(escape(", ".join(assessment.rule_matches) or "None"), cell)],
             ],
             colWidths=[35 * mm, 135 * mm],
-            style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("FONTSIZE", (0, 0), (-1, -1), 8)],
+            style=[("VALIGN", (0, 0), (-1, -1), "TOP")],
         )
     )
     story.extend(

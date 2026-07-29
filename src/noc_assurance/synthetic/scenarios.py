@@ -53,23 +53,103 @@ def _series(
     return points
 
 
-def _common(change_id: str) -> dict[str, Any]:
+def _incident(
+    change_id: str,
+    *,
+    severity: str,
+    status: str,
+    declared: bool,
+    mttd_minutes: int,
+    mtta_minutes: int,
+    current_mttr_minutes: int,
+    incident_commander: str,
+    workstreams: list[str],
+    workaround: str,
+    communication_cadence: str,
+    restoration_status: str,
+    next_escalation: str,
+) -> dict[str, Any]:
+    """One incident record whose posture matches its own scenario."""
     return {
-        "incident": {
-            "incident_id": f"INC-{change_id[-3:]}",
-            "severity": "Major",
-            "affected_regions": ["Synthetic Central Region"],
-            "detection_time": "09:42 UTC",
-            "mttd_minutes": 5,
-            "mtta_minutes": 8,
-            "current_mttr_minutes": 167,
-            "incident_commander": "Incident Commander",
-            "workstreams": ["Core", "Transport", "Vendor"],
-            "workaround": "Approved rollback plan",
-            "communication_cadence": "Every 30 minutes",
-            "restoration_status": "Assessment in progress",
-            "next_escalation": "Operations Manager and Vendor Duty Manager",
-        },
+        "incident_id": f"INC-{change_id[-3:]}",
+        "severity": severity,
+        "status": status,
+        "declared": declared,
+        "affected_regions": ["Synthetic Central Region"],
+        "detection_time": "09:42 UTC",
+        "mttd_minutes": mttd_minutes,
+        "mtta_minutes": mtta_minutes,
+        "current_mttr_minutes": current_mttr_minutes,
+        "incident_commander": incident_commander,
+        "workstreams": workstreams,
+        "workaround": workaround,
+        "communication_cadence": communication_cadence,
+        "restoration_status": restoration_status,
+        "next_escalation": next_escalation,
+    }
+
+
+def _sla_wla(
+    *,
+    elapsed_minutes: int,
+    l1_breached: bool,
+    l1_status: str,
+    l2_status: str,
+    vendor_status: str,
+    vendor_engaged: bool,
+) -> dict[str, Any]:
+    target_minutes = 240
+    return {
+        "customer_target_minutes": target_minutes,
+        "elapsed_minutes": elapsed_minutes,
+        "remaining_minutes": max(0, target_minutes - elapsed_minutes),
+        "l1_breached": l1_breached,
+        "l1_status": l1_status,
+        "l2_status": l2_status,
+        "vendor_status": vendor_status,
+        "vendor_engaged": vendor_engaged,
+    }
+
+
+def _patch(
+    *,
+    current_version: str,
+    target_version: str,
+    rollback_validated: bool,
+    degraded_node: bool,
+    vendor_coverage_confirmed: bool,
+    backup_fresh: bool,
+    compatibility: str,
+    security_urgency: str,
+    cluster_redundancy: str,
+    capacity_during_upgrade: str,
+    known_defects: list[str],
+    test_evidence: str,
+) -> dict[str, Any]:
+    """Readiness inputs; every displayed string is derived from the same booleans."""
+    return {
+        "current_version": current_version,
+        "target_version": target_version,
+        "compatibility": compatibility,
+        "security_urgency": security_urgency,
+        "backup_readiness": "Within policy age" if backup_fresh else "Backup exceeds policy age",
+        "backup_fresh": backup_fresh,
+        "cluster_redundancy": cluster_redundancy,
+        "degraded_node": degraded_node,
+        "capacity_during_upgrade": capacity_during_upgrade,
+        "rollback_package": "Validated" if rollback_validated else "Not validated",
+        "rollback_validated": rollback_validated,
+        "vendor_coverage": "Confirmed" if vendor_coverage_confirmed else "Unconfirmed",
+        "vendor_coverage_confirmed": vendor_coverage_confirmed,
+        "maintenance_window": "2026-08-02 01:00–03:00 UTC",
+        "known_defects": known_defects,
+        "test_evidence": test_evidence,
+    }
+
+
+def _common() -> dict[str, Any]:
+    """Standing records that are deliberately independent of the change under assurance."""
+    return {
         "problem": {
             "incident_count": 14,
             "signature": "Diameter timeout after nightly database synchronization",
@@ -88,36 +168,6 @@ def _common(change_id: str) -> dict[str, Any]:
                 "Which resource limit is exhausted?",
                 "Why does the workaround restore service?",
             ],
-        },
-        "sla_wla": {
-            "customer_target_minutes": 240,
-            "elapsed_minutes": 167,
-            "remaining_minutes": 73,
-            "l1_status": "Breached by 11 minutes",
-            "l2_status": "At risk",
-            "vendor_status": "Response pending",
-            "recommendation": "Escalate to Operations Manager and Vendor Duty Manager",
-        },
-        "configuration": {
-            "approved_target": "4.3.2",
-            "observed": {"NODE-A": "4.3.2", "NODE-B": "4.3.2", "NODE-C": "4.2.9"},
-            "cmdb_state": "All nodes 4.2.9",
-            "last_reconciliation": "2026-07-28 08:30 UTC",
-        },
-        "patch": {
-            "current_version": "4.2.9",
-            "target_version": "4.3.2",
-            "compatibility": "Validated with blocker",
-            "security_urgency": "High",
-            "backup_readiness": "Backup exceeds policy age",
-            "cluster_redundancy": "One node degraded",
-            "capacity_during_upgrade": "31% headroom",
-            "rollback_package": "Not validated",
-            "vendor_coverage": "Unconfirmed",
-            "maintenance_window": "2026-08-02 01:00–03:00 UTC",
-            "known_defects": ["SYN-DEF-17"],
-            "test_evidence": "Partial",
-            "readiness_score": 68,
         },
         "automation": {
             "monthly_transactions": 420,
@@ -169,7 +219,50 @@ def _scenario_one() -> Scenario:
         postcheck_status="Observation",
         rollback_plan_validated=True,
     )
-    common = _common(change.change_id)
+    common = _common()
+    common["incident"] = _incident(
+        change.change_id,
+        severity="Minor",
+        status="Under observation",
+        declared=False,
+        mttd_minutes=5,
+        mtta_minutes=8,
+        current_mttr_minutes=22,
+        incident_commander="L2 Engineer",
+        workstreams=["Telemetry"],
+        workaround="Not required; service unaffected",
+        communication_cadence="Not activated",
+        restoration_status="Service unaffected; telemetry collection recovering",
+        next_escalation="None required while service indicators stay healthy",
+    )
+    common["sla_wla"] = _sla_wla(
+        elapsed_minutes=35,
+        l1_breached=False,
+        l1_status="Within target",
+        l2_status="Within target",
+        vendor_status="Not engaged",
+        vendor_engaged=False,
+    )
+    common["configuration"] = {
+        "approved_target": "4.3.2",
+        "observed": {"SUBDB-A": "4.3.2", "SUBDB-B": "4.3.2", "AUTH-SVC-01": "4.2.9"},
+        "cmdb_state": "All nodes 4.3.2",
+        "last_reconciliation": "2026-07-28 08:30 UTC",
+    }
+    common["patch"] = _patch(
+        current_version="4.2.9",
+        target_version="4.3.2",
+        rollback_validated=True,
+        degraded_node=False,
+        vendor_coverage_confirmed=True,
+        backup_fresh=True,
+        compatibility="Validated",
+        security_urgency="Medium",
+        cluster_redundancy="Full redundancy available",
+        capacity_during_upgrade="46% headroom",
+        known_defects=[],
+        test_evidence="Complete",
+    )
     kpis = {
         "PM Data Completeness": _series("pm_data_completeness", 100, 100, 95, "%", "TEL", missing=range(12, 14)),
         "Authentication Success": _series("authentication_success_rate", 98.8, 98.8, 95, "%", "KPI", seed_offset=1),
@@ -225,9 +318,50 @@ def _scenario_two() -> Scenario:
         rollback_plan_validated=True,
         planned_topology_change=True,
     )
-    common = _common(change.change_id)
-    common["configuration"]["observed"] = {"MSG-NODE-1": "isolated", "MSG-NODE-2": "active"}
-    common["configuration"]["cmdb_state"] = "Planned isolation recorded"
+    common = _common()
+    common["incident"] = _incident(
+        change.change_id,
+        severity="Informational",
+        status="Not raised — approved change",
+        declared=False,
+        mttd_minutes=4,
+        mtta_minutes=6,
+        current_mttr_minutes=0,
+        incident_commander="Change Approver",
+        workstreams=["Capacity"],
+        workaround="Not required; behaviour is the approved new normal",
+        communication_cadence="Not activated",
+        restoration_status="No restoration required",
+        next_escalation="None required while capacity headroom stays above guardrail",
+    )
+    common["sla_wla"] = _sla_wla(
+        elapsed_minutes=20,
+        l1_breached=False,
+        l1_status="Within target",
+        l2_status="Within target",
+        vendor_status="Not engaged",
+        vendor_engaged=False,
+    )
+    common["configuration"] = {
+        "approved_target": "4.3.2",
+        "observed": {"MSG-NODE-1": "4.3.2", "MSG-NODE-2": "4.3.2", "MSG-NODE-3": "4.3.2"},
+        "cmdb_state": "All nodes 4.3.2 · planned isolation recorded",
+        "last_reconciliation": "2026-07-28 09:55 UTC",
+    }
+    common["patch"] = _patch(
+        current_version="4.2.9",
+        target_version="4.3.2",
+        rollback_validated=True,
+        degraded_node=True,
+        vendor_coverage_confirmed=True,
+        backup_fresh=True,
+        compatibility="Validated",
+        security_urgency="Medium",
+        cluster_redundancy="One node isolated by the approved change",
+        capacity_during_upgrade="38% headroom",
+        known_defects=[],
+        test_evidence="Complete",
+    )
     kpis = {
         "Isolated Node Traffic": _series("node_traffic", 34, 0, None, "%", "KPI"),
         "Remaining Node CPU": _series("cpu_utilization", 34, 52, 70, "%", "CAP", seed_offset=1),
@@ -283,9 +417,54 @@ def _scenario_three() -> Scenario:
         postcheck_status="Failed service guardrail",
         rollback_plan_validated=True,
     )
-    common = _common(change.change_id)
-    common["configuration"]["observed"] = {"CORE-ROUTER-2": "routing-v43"}
-    common["configuration"]["cmdb_state"] = "routing-v43"
+    common = _common()
+    common["incident"] = _incident(
+        change.change_id,
+        severity="Major",
+        status="Active",
+        declared=True,
+        mttd_minutes=5,
+        mtta_minutes=8,
+        current_mttr_minutes=167,
+        incident_commander="Incident Commander",
+        workstreams=["Core", "Transport", "Vendor"],
+        workaround="Approved rollback plan",
+        communication_cadence="Every 30 minutes",
+        restoration_status="Assessment in progress",
+        next_escalation="Operations Manager and Vendor Duty Manager",
+    )
+    common["sla_wla"] = _sla_wla(
+        elapsed_minutes=167,
+        l1_breached=True,
+        l1_status="Breached by 11 minutes",
+        l2_status="At risk",
+        vendor_status="Response pending",
+        vendor_engaged=True,
+    )
+    common["configuration"] = {
+        "approved_target": "routing-v42",
+        "observed": {
+            "CORE-ROUTER-2": "routing-v43",
+            "SESSION-SVC-01": "routing-v42",
+            "AUTH-SVC-02": "routing-v42",
+        },
+        "cmdb_state": "routing-v42",
+        "last_reconciliation": "2026-07-28 08:30 UTC",
+    }
+    common["patch"] = _patch(
+        current_version="4.2.9",
+        target_version="4.3.2",
+        rollback_validated=False,
+        degraded_node=True,
+        vendor_coverage_confirmed=False,
+        backup_fresh=False,
+        compatibility="Validated with blocker",
+        security_urgency="High",
+        cluster_redundancy="One node degraded",
+        capacity_during_upgrade="31% headroom",
+        known_defects=["SYN-DEF-17"],
+        test_evidence="Partial",
+    )
     kpis = {
         "Registration Success": _series("registration_success_rate", 98.7, 84.0, 95, "%", "KPI", seed_offset=1),
         "Diameter Timeout": _series("diameter_timeout_rate", 0.8, 2.6, 2.0, "%", "KPI", seed_offset=2),

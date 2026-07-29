@@ -61,6 +61,8 @@
   "content": {
     "incident_id": "INC-003",
     "severity": "Major",
+    "status": "Active",
+    "declared": true,
     "affected_regions": [
       "Synthetic Central Region"
     ],

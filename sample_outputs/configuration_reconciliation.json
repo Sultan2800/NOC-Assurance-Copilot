@@ -59,11 +59,13 @@
     }
   },
   "content": {
-    "approved_target": "4.3.2",
+    "approved_target": "routing-v42",
     "observed": {
-      "CORE-ROUTER-2": "routing-v43"
+      "CORE-ROUTER-2": "routing-v43",
+      "SESSION-SVC-01": "routing-v42",
+      "AUTH-SVC-02": "routing-v42"
     },
-    "cmdb_state": "routing-v43",
+    "cmdb_state": "routing-v42",
     "last_reconciliation": "2026-07-28 08:30 UTC"
   },
   "disclaimer": "Synthetic demonstration data only. This report is not an operational record and no live network action was performed."

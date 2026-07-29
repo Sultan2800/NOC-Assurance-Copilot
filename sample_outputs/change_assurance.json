@@ -115,7 +115,9 @@
       "RULE-RBK-004"
     ],
     "ai_explanation": "Explanation is generated separately; decision remains deterministic",
-    "human_decision": [],
+    "human_decision": [
+      "No human decision recorded"
+    ],
     "post_action_verification": "No live action occurred"
   },
   "disclaimer": "Synthetic demonstration data only. This report is not an operational record and no live network action was performed."
