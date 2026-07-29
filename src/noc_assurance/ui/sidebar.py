@@ -82,7 +82,9 @@ def render_sidebar(settings: Settings, repository: StateRepository) -> None:
         st.divider()
         st.markdown("**Application Mode**")
         st.caption(settings.app_mode.value.replace("_", " ").title())
-        external_status = "Connected (synthetic context only)" if settings.external_llm_ready else "Disabled"
+        external_status = (
+            f"Ready · {settings.llm_model} · manual synthetic calls only" if settings.external_llm_ready else "Disabled"
+        )
         st.markdown("**External LLM Status**")
         st.caption(external_status)
         if st.button(

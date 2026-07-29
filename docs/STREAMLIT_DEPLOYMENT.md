@@ -77,17 +77,23 @@ In **Manage app → Settings → Secrets**, add:
 APP_MODE = "online"
 LLM_PROVIDER = "openai_compatible"
 ENABLE_EXTERNAL_LLM = true
-LLM_BASE_URL = "https://your-approved-endpoint.example/v1"
+LLM_BASE_URL = "https://api.openai.com/v1"
 LLM_API_KEY = "your-server-side-secret"
-LLM_MODEL = "your-structured-output-capable-model"
+LLM_MODEL = "gpt-5-nano"
 LLM_TIMEOUT_SECONDS = 20
 LLM_MAX_RETRIES = 1
-MAX_LLM_CALLS_PER_SESSION = 5
+MAX_LLM_CALLS_PER_SESSION = 2
+MAX_LLM_CALLS_PER_SERVER = 25
+LLM_MAX_COMPLETION_TOKENS = 400
 ```
 
-Save and reboot. Confirm the UI explicitly shows the external provider. Only
-synthetic structured context is sent. If schema or endpoint behavior is
-incompatible, the page shows the offline fallback without changing the decision.
+Save and reboot. Confirm the UI shows `gpt-5-nano` as ready. No request is sent
+until the operator clicks **Generate Live AI Explanation**. Only synthetic
+structured context is sent, including bounded excerpts from approved synthetic
+runbooks. The model can generate only summary, rationale, and uncertainty.
+Classification, recommendation, Evidence IDs, Knowledge Document IDs, and next
+steps remain deterministic. If schema or endpoint behavior is incompatible, the
+page shows the offline fallback without changing the decision.
 
 ## 7. Disable external calls immediately
 

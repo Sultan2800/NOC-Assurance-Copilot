@@ -266,6 +266,14 @@ HINTS: dict[str, Hint] = {
         "Consistent with rules and explicit about uncertainty.",
         "Missing evidence or model failure triggers deterministic fallback.",
     ),
+    "rag_context": _hint(
+        "Approved operational knowledge retrieved for the current assessment.",
+        "A deterministic local retriever selects bounded passages from synthetic runbooks and standards.",
+        "Simulates the governed RAG contract that can later point to an enterprise knowledge repository.",
+        "Lexical and metadata matching with versioned Knowledge Document IDs.",
+        "Relevant approved passages are cited and remain separate from measured evidence.",
+        "Missing, unrelated, or unapproved knowledge must not influence the operational decision.",
+    ),
     "deterministic_rule": _hint(
         "Version-controlled operational policy evaluated outside the UI.",
         "Rules make classifications repeatable and testable.",
@@ -324,6 +332,16 @@ HINTS: dict[str, Hint] = {
         "All operational records are generated for demonstration.",
         "Names, identifiers, KPIs, alarms, logs, and decisions are fictional.",
         "Prevents confusion with customer or vendor data.",
+        synthetic=False,
+    ),
+    "integration_readiness": _hint(
+        "Synthetic source contracts show how production integrations fit the design.",
+        "Eight read-only adapters expose scenario-backed sample records while every "
+        "external connection stays disabled.",
+        "Demonstrates source mapping, freshness, and data-state handling without claiming a live integration.",
+        "Adapter contract status plus deterministic records from the selected synthetic scenario.",
+        "Contracts are defined, records are labelled Synthetic, and connection status is Not connected.",
+        "A missing label or an apparent live-connection claim would violate the demonstration boundary.",
         synthetic=False,
     ),
     "external_data_transfer": _hint(
@@ -398,9 +416,11 @@ MANDATORY_HINT_KEYS = {
     "operational_risk",
     "reversibility",
     "ai_recommendation",
+    "rag_context",
     "deterministic_rule",
     "external_llm_mode",
     "safe_demo_mode",
+    "integration_readiness",
 }
 
 

@@ -9,6 +9,7 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
+from noc_assurance.adapters import SourceSnapshot, fetch_integration_snapshots
 from noc_assurance.config import Settings
 from noc_assurance.engines.automation_value import calculate_automation_value
 from noc_assurance.engines.configuration_compliance import ConfigurationResult, assess_configuration
@@ -19,10 +20,11 @@ from noc_assurance.engines.problem_detection import ProblemAssessment, detect_pr
 from noc_assurance.engines.sla_wla import SlaWlaResult, assess_sla_wla
 from noc_assurance.engines.statistics import analyze_kpis
 from noc_assurance.governance import execute_human_decision
-from noc_assurance.llm import CallBudget, explain_with_fallback
+from noc_assurance.llm import CallBudget, OfflineExplanationProvider, explain_with_fallback
 from noc_assurance.models import Action, Assessment, Scenario, ServiceImpact
 from noc_assurance.reports import build_pdf_report
 from noc_assurance.repositories import StateRepository
+from noc_assurance.retrieval import retrieve_rag_context
 from noc_assurance.synthetic import get_scenario
 from noc_assurance.ui.charts import kpi_chart
 from noc_assurance.ui.components import (
@@ -155,7 +157,11 @@ def _header(title: str, settings: Settings) -> None:
     st.title(title)
     render_brand(
         settings.app_mode.value.replace("_", " ").title(),
-        "In use · synthetic context only" if settings.external_llm_ready else "Disabled / offline",
+        (
+            f"Ready · {settings.llm_model} · manual synthetic calls"
+            if settings.external_llm_ready
+            else "Disabled / offline"
+        ),
     )
 
 
@@ -316,6 +322,87 @@ def _render_queue(rows: Sequence[dict[str, str]], total: int) -> None:
         st.caption("Synthetic record detail only. No live record was opened and no action was taken.")
 
 
+def _render_integration_readiness(scenario: Scenario) -> None:
+    snapshots = fetch_integration_snapshots(scenario)
+    render_section_header("Data Sources & Integration Readiness", "integration_readiness")
+    st.caption(
+        "Scenario-backed synthetic records shown through production-shaped read contracts. "
+        "All external connections remain disabled."
+    )
+
+    status = st.columns(3)
+    status[0].metric(
+        "Source Contracts",
+        len(snapshots),
+        help="Eight read-only source contracts are represented by synthetic adapters.",
+    )
+    status[1].metric(
+        "Live Connections",
+        0,
+        help="This prototype has no connection to an OSS, ticketing platform, CMDB, or supplier system.",
+    )
+    status[2].metric(
+        "External Data Transfer",
+        "No",
+        help="Safe Demo Mode keeps all scenario records inside the application.",
+    )
+
+    st.markdown("**Simulated target processing path**")
+    st.code(
+        "Synthetic OSS / PM / Alarms / Logs / Tickets\n"
+        "  → Read-only Adapter Contracts\n"
+        "  → Deterministic Rules & Guardrails\n"
+        "  → Evidence Package + Synthetic RAG Context\n"
+        "  → Optional Enterprise LLM Explanation\n"
+        "  → Human Review & Approval",
+        language=None,
+    )
+    st.caption(
+        "The future live integration replaces the synthetic adapter backends; "
+        "the downstream assessment, retrieval, AI, and approval contracts stay unchanged."
+    )
+
+    summary_rows = [snapshot.summary_row() for snapshot in snapshots]
+    st.dataframe(
+        pd.DataFrame(summary_rows),
+        hide_index=True,
+        width="stretch",
+        height=_table_height(len(summary_rows)),
+        column_config=dataframe_config(
+            {
+                "source": "Future production source represented by this adapter contract.",
+                "domain": "Operational data supplied by the source.",
+                "connection": "External connection state; always Not connected in this prototype.",
+                "contract": "Implementation readiness of the read-only interface boundary.",
+                "data_state": "Scenario-specific state demonstrated by the synthetic records.",
+                "freshness": "Simulated source cadence, not a real collection timestamp.",
+                "synthetic_records": "Deterministic records or KPI points available for this scenario.",
+                "mode": "Explicit synthetic-data classification.",
+            }
+        ),
+    )
+
+    selected_name = st.selectbox(
+        "Inspect a synthetic source",
+        [snapshot.source_name for snapshot in snapshots],
+        key=f"integration_source_{scenario.scenario_id}",
+        help="Preview production-shaped fictional records behind one source contract.",
+    )
+    selected: SourceSnapshot = next(snapshot for snapshot in snapshots if snapshot.source_name == selected_name)
+    with st.expander(f"Synthetic record preview · {selected.source_name}", expanded=False):
+        st.caption(
+            f"Reference: {selected.reference} · Connection: {selected.connection_status} · "
+            f"Contract: {selected.contract_status}"
+        )
+        st.dataframe(
+            pd.DataFrame(selected.records),
+            hide_index=True,
+            width="stretch",
+            height=_table_height(len(selected.records)),
+        )
+        st.caption("Fictional sample records only. No external system was queried.")
+
+
 def overview_page() -> None:
     settings, repository, scenario, assessment = _context()
     _header("NOC Command Overview", settings)
@@ -425,6 +512,8 @@ def overview_page() -> None:
             "vendor_response",
             "risk" if bool(timers["vendor_engaged"]) else "",
         )
+
+    _render_integration_readiness(scenario)
 
     render_section_header("Recent Human Decisions", "audit_trail")
     records = repository.list_audit(ensure_session())
@@ -560,6 +649,39 @@ def change_assurance_page() -> None:
         for rule in assessment.rule_matches:
             st.code(rule)
 
+    rag_context = retrieve_rag_context(assessment, scenario)
+    render_section_header("Evidence Package + RAG Context", "rag_context")
+    st.caption(rag_context.data_boundary)
+    rag_rows = [
+        {
+            "knowledge_id": item.document_id,
+            "source": item.title,
+            "type": item.document_type,
+            "version": item.version,
+            "relevance": f"{item.relevance_score:.0%}",
+            "matched_terms": ", ".join(item.matched_terms),
+            "retrieved_excerpt": item.excerpt,
+        }
+        for item in rag_context.items
+    ]
+    st.dataframe(
+        pd.DataFrame(rag_rows),
+        hide_index=True,
+        width="stretch",
+        height=_table_height(len(rag_rows)),
+        column_config=dataframe_config(
+            {
+                "knowledge_id": "Synthetic approved knowledge reference supplied to the explanation layer.",
+                "source": "Runbook or standard selected by deterministic retrieval.",
+                "type": "Operational knowledge category.",
+                "version": "Synthetic approved document version.",
+                "relevance": "Reproducible lexical and metadata match score.",
+                "matched_terms": "Terms shared with the governed assessment query.",
+                "retrieved_excerpt": "Bounded synthetic passage supplied as RAG context.",
+            }
+        ),
+    )
+
     render_section_header(
         "Explainable Recommendation",
         "ai_recommendation",
@@ -569,12 +691,38 @@ def change_assurance_page() -> None:
     if "llm_budget" not in st.session_state:
         st.session_state.llm_budget = CallBudget(settings.max_llm_calls_per_session)
     if explanation_key not in st.session_state:
-        st.session_state[explanation_key] = explain_with_fallback(
-            settings,
-            assessment,
-            scenario,
-            st.session_state.llm_budget,
+        st.session_state[explanation_key] = OfflineExplanationProvider().explain(assessment, scenario)
+    if settings.external_llm_ready:
+        server_budget: CallBudget | None = st.session_state.get("llm_server_budget")
+        session_budget: CallBudget = st.session_state.llm_budget
+        remaining = min(
+            session_budget.remaining,
+            server_budget.remaining if server_budget is not None else session_budget.remaining,
         )
+        st.caption(
+            f"Live AI: {settings.llm_model} · manual and synthetic-context only · "
+            f"{remaining} call(s) available for this guarded demo session."
+        )
+        if st.button(
+            "Generate Live AI Explanation",
+            key=f"generate_live_explanation_{scenario.scenario_id}",
+            disabled=remaining == 0,
+            help="Send the deterministic synthetic assessment to the configured server-side OpenAI model.",
+        ):
+            with st.spinner("Generating a bounded external explanation..."):
+                st.session_state[explanation_key] = explain_with_fallback(
+                    settings,
+                    assessment,
+                    scenario,
+                    session_budget,
+                    server_budget,
+                    ensure_session(),
+                    rag_context,
+                )
+            if st.session_state[explanation_key].external_model_used:
+                st.success("Live AI explanation generated. The deterministic decision was not changed.")
+            else:
+                st.warning("The external provider failed safely; the local deterministic explanation remains.")
     explanation = st.session_state[explanation_key]
     decision_cols = st.columns([3, 2])
     with decision_cols[0]:
@@ -589,6 +737,7 @@ def change_assurance_page() -> None:
         for reason in explanation.rationale:
             st.markdown(f"- {reason}")
         st.caption(f"Explanation provider: {explanation.provider}")
+        st.caption("RAG references: " + ", ".join(explanation.knowledge_ids))
         st.warning(explanation.uncertainty)
     with decision_cols[1]:
         render_metric_with_help(

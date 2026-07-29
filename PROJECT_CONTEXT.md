@@ -29,10 +29,11 @@ models and five connected operational pages. Fixed-seed scenarios feed:
 3. Change Correlation Engine.
 4. Deterministic Operational Rule Engine.
 5. Calculated Confidence Engine.
-6. Offline explanation renderer or optional bounded external provider.
-7. Human approval and policy controls.
-8. Session-isolated state and append-only SQLite audit.
-9. In-memory PDF and structured evidence exports.
+6. Evidence package and deterministic synthetic knowledge retrieval.
+7. Offline explanation renderer or optional bounded external provider.
+8. Human approval and policy controls.
+9. Session-isolated state and append-only SQLite audit.
+10. In-memory PDF and structured evidence exports.
 
 The deterministic engines own classification and recommended control. A language
 model may explain an existing assessment but cannot change the result, confidence,
@@ -52,7 +53,8 @@ customer, employee, supplier-portal, or internal platform data is permitted.
 - No autonomous approval, incident closure, or change closure.
 - Safe Demo and Offline modes make no external calls.
 - Online explanation is opt-in, synthetic-only, bounded, server-side, and
-  schema-validated with deterministic fallback.
+  schema-validated with deterministic fallback. It is manually invoked and
+  generates narrative fields only.
 - Secrets remain outside source control and browser output.
 - High-risk simulated actions require role, rationale, evidence, approval,
   rollback validation, and segregation of duties.
@@ -61,6 +63,8 @@ customer, employee, supplier-portal, or internal platform data is permitted.
 ## Product capabilities
 
 - NOC priority and service-health overview.
+- Eight read-only synthetic source contracts with integration-readiness and record previews.
+- Replaceable read-only RAG contract with versioned synthetic runbooks and cited excerpts.
 - Change-window KPI comparison with robust baselines and guardrails.
 - Telemetry-quality scoring and observability-degradation detection.
 - Evidence-linked service-impact and change-correlation assessment.

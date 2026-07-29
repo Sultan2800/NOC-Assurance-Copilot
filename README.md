@@ -109,6 +109,7 @@ newer source for delivery status.
 ## Product capabilities
 
 - NOC priority and service-health overview.
+- Eight production-shaped synthetic source contracts with scenario-backed record previews.
 - Change-window KPI comparison with robust baselines and safety guardrails.
 - Telemetry-quality scoring and observability-degradation detection.
 - Evidence-linked service-impact and change-correlation assessment.
@@ -126,8 +127,8 @@ newer source for delivery status.
 1. **NOC Command Overview** — operational queue, service risk, data quality,
    telemetry freshness, timers, and management indicators.
 2. **AI-Assisted Change Assurance** — baseline comparison, correlation,
-   deterministic assessment, calculated confidence, human decision, and evidence
-   export.
+   deterministic assessment, calculated confidence, evidence package, synthetic
+   RAG retrieval, human decision, and evidence export.
 3. **Incident, Problem & Vendor** — incident controls, repeated-pattern
    detection, escalation completeness, and supplier evidence.
 4. **Governance & Readiness** — configuration, patch, security, policy,
@@ -157,11 +158,13 @@ or operational record represents a live environment.
 ## Architecture
 
 ```text
-Fixed-seed synthetic scenarios
+Eight synthetic operational sources
+  → Production-shaped read-only adapter contracts
   → Typed domain validation
   → Data quality and robust statistics
   → Temporal, topology, and KPI correlation
   → Deterministic rules and calculated confidence
+  → Evidence package + approved synthetic RAG context
   → Offline explanation or optional validated external explanation
   → Human policy checks and simulated state transition
   → Append-only audit and portable evidence exports
@@ -169,9 +172,11 @@ Fixed-seed synthetic scenarios
 ```
 
 The deterministic engine owns classification, recommendation, safety blockers,
-confidence inputs, and Evidence IDs. The optional language model receives only
-synthetic structured context and cannot alter decisions, evidence, policy,
-simulated state, or historical audit.
+confidence inputs, and Evidence IDs. A replaceable read-only retrieval contract
+selects versioned synthetic runbook passages and exposes Knowledge Document IDs.
+The optional language model receives only this bounded synthetic package and
+cannot alter decisions, evidence, retrieved references, policy, simulated state,
+or historical audit.
 
 ### Important implementation boundaries
 
@@ -204,12 +209,18 @@ LLM_PROVIDER=openai_compatible
 ENABLE_EXTERNAL_LLM=true
 LLM_BASE_URL=<approved endpoint>
 LLM_API_KEY=<server-side secret>
-LLM_MODEL=<compatible model>
+LLM_MODEL=gpt-5-nano
+MAX_LLM_CALLS_PER_SESSION=2
+MAX_LLM_CALLS_PER_SERVER=25
+LLM_MAX_COMPLETION_TOKENS=400
 ```
 
-Timeouts, retries, schema validation, and per-session call limits are enforced.
-Any provider failure falls back to the same deterministic result with a local
-explanation.
+The external call is made only when the operator clicks **Generate Live AI
+Explanation**. Timeouts, retries, strict schema validation, short output limits,
+and both session and process call budgets are enforced. The model generates only
+the narrative fields; classification, recommendation, Evidence IDs, Knowledge
+Document IDs, and next steps remain local and deterministic. Any provider failure
+falls back to the same deterministic result with a local explanation.
 
 Do not enable Online Mode, add a provider secret, or send data externally
 without explicit owner approval.
@@ -363,6 +374,7 @@ deployment, recovery, and credential-response procedures.
 app.py                         Streamlit entrypoint and navigation
 config/                        Rules, thresholds, timers, privacy policy
 src/noc_assurance/models/      Typed domain models
+src/noc_assurance/adapters.py  Synthetic source contracts and record snapshots
 src/noc_assurance/engines/     Analytics and deterministic control engines
 src/noc_assurance/llm/         Offline and optional external explanations
 src/noc_assurance/reports/     PDF and structured evidence generation

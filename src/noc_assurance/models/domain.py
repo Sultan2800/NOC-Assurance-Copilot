@@ -137,9 +137,45 @@ class Explanation(BaseModel):
     rationale: list[str]
     uncertainty: str
     evidence_ids: list[str] = Field(min_length=1)
+    knowledge_ids: list[str] = Field(default_factory=list)
     next_steps: list[str]
     provider: str
     external_model_used: bool = False
+
+
+class KnowledgeDocument(BaseModel):
+    """Approved synthetic operational knowledge available to local retrieval."""
+
+    document_id: str
+    title: str
+    document_type: str
+    version: str
+    domain: str
+    keywords: list[str]
+    content: str
+    approved: bool = True
+    synthetic: bool = True
+
+
+class RetrievedKnowledge(BaseModel):
+    """One cited knowledge item selected for an assessment."""
+
+    document_id: str
+    title: str
+    document_type: str
+    version: str
+    excerpt: str
+    relevance_score: float = Field(ge=0, le=1)
+    matched_terms: list[str]
+
+
+class RagContext(BaseModel):
+    """Bounded retrieval package supplied to an explanation provider."""
+
+    assessment_id: str
+    retrieval_method: str
+    data_boundary: str
+    items: list[RetrievedKnowledge] = Field(min_length=1)
 
 
 class Scenario(BaseModel):

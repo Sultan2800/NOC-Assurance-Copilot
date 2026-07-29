@@ -6,6 +6,7 @@ and contextual-help keys.
 
 | Operations capability | Product function | Engine or control | Scenario | Validation / evidence | Hint key |
 |---|---|---|---|---|---|
+| Integration Readiness | Eight source contracts, status, freshness, and record previews | Synthetic read adapters | All | Adapter and application tests | `integration_readiness` |
 | Event Management | Alarm and change-window correlation | Correlation | 1, 3 | Core correlation tests; Change Pack | `critical_alarms` |
 | Incident Management | Severity, timers, command, workstreams, restoration | Rules, SLA/WLA | 3 | Escalation tests; Incident Summary | `incident_severity` |
 | Problem Management | Recurrence signature, effort, RCA questions, record recommendation | Problem detection | Supporting data | Problem tests and report | `problem_record` |
@@ -20,5 +21,6 @@ and contextual-help keys.
 | Operational Automation | Read-only use-case prioritization and outcome units | Value engine | Supporting data | Value tests; Value Summary | `automation_coverage` |
 | Human Control | Role, rationale, approval, segregation, rollback validation | Governance | All | Approved/blocked action tests | `human_approval` |
 | Auditability | Immutable decision history with contemporaneous evidence | SQLite repository | All | Append-only tests; Audit Export | `audit_trail` |
-| AI Explanation | Local structured explanation and optional bounded provider | Provider abstraction | All | Schema/fallback/network tests | `ai_recommendation` |
+| Knowledge Retrieval / RAG | Versioned synthetic runbooks, bounded excerpts, and Knowledge Document IDs | Deterministic lexical and metadata retriever | All | Retrieval determinism, bounds, and UI tests | `rag_context` |
+| AI Explanation | Local explanation and manually invoked bounded `gpt-5-nano` narrative | Provider abstraction with governed local fields | All | Schema, budget, fallback, and network tests | `ai_recommendation` |
 | Security and Privacy | No command path, secret exclusion, prohibited-content gate | Safety and privacy policy | All | Privacy/deployment tests | `safe_demo_mode` |

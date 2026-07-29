@@ -13,6 +13,7 @@ if str(SRC) not in sys.path:
 import streamlit as st  # noqa: E402
 
 from noc_assurance.config import Settings  # noqa: E402
+from noc_assurance.llm import CallBudget  # noqa: E402
 from noc_assurance.repositories import StateRepository  # noqa: E402
 from noc_assurance.ui.pages import (  # noqa: E402
     change_assurance_page,
@@ -43,6 +44,11 @@ def repository() -> StateRepository:
     return StateRepository(ROOT / "data" / "runtime" / "demo.db")
 
 
+@st.cache_resource
+def llm_server_budget(limit: int) -> CallBudget:
+    return CallBudget(limit)
+
+
 def load_settings() -> Settings:
     try:
         secret_values = dict(st.secrets)
@@ -53,6 +59,7 @@ def load_settings() -> Settings:
 
 st.session_state.app_settings = load_settings()
 st.session_state.repository = repository()
+st.session_state.llm_server_budget = llm_server_budget(st.session_state.app_settings.max_llm_calls_per_server)
 render_sidebar(st.session_state.app_settings, st.session_state.repository)
 
 page = st.navigation(

@@ -25,6 +25,8 @@ class Settings(BaseModel):
     llm_timeout_seconds: float = Field(default=20, gt=0, le=60)
     llm_max_retries: int = Field(default=1, ge=0, le=2)
     max_llm_calls_per_session: int = Field(default=5, ge=0, le=10)
+    max_llm_calls_per_server: int = Field(default=25, ge=0, le=500)
+    llm_max_completion_tokens: int = Field(default=400, ge=200, le=2000)
 
     @field_validator("llm_provider")
     @classmethod
@@ -57,6 +59,8 @@ class Settings(BaseModel):
             llm_timeout_seconds=float(source.get("LLM_TIMEOUT_SECONDS", 20)),
             llm_max_retries=int(source.get("LLM_MAX_RETRIES", 1)),
             max_llm_calls_per_session=int(source.get("MAX_LLM_CALLS_PER_SESSION", 5)),
+            max_llm_calls_per_server=int(source.get("MAX_LLM_CALLS_PER_SERVER", 25)),
+            llm_max_completion_tokens=int(source.get("LLM_MAX_COMPLETION_TOKENS", 400)),
         )
 
 

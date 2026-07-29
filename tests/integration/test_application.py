@@ -15,6 +15,13 @@ def test_app_initializes_without_external_secrets() -> None:
     app.run()
     assert not app.exception
     assert any("NOC Command Overview" in title.value for title in app.title)
+    assert any("Data Sources & Integration Readiness" in heading.value for heading in app.subheader)
+    assert any(metric.label == "Source Contracts" and metric.value == "8" for metric in app.metric)
+    assert any(metric.label == "Live Connections" and metric.value == "0" for metric in app.metric)
+    assert any(
+        caption.value == "Fictional sample records only. No external system was queried." for caption in app.caption
+    )
+    assert any("Simulated target processing path" in markdown.value for markdown in app.markdown)
 
 
 def test_operational_guidance_defaults_off() -> None:
@@ -54,3 +61,5 @@ def test_all_four_detail_pages_render_scenario_three() -> None:
         app.run()
         assert not app.exception
         assert any(expected_title in title.value for title in app.title)
+        if target == "change":
+            assert any("Evidence Package + RAG Context" in heading.value for heading in app.subheader)

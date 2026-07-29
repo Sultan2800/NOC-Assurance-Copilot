@@ -13,13 +13,17 @@ Browser (interface and human input)
   ▼
 Streamlit UI — five pages, shared sidebar, contextual help
   │
-  ├─ Synthetic scenario repository (fixed seed)
+  ├─ Eight synthetic operational sources
+  │    └─ Production-shaped read-only adapter contracts
   ├─ Data Quality Engine
   ├─ Statistical Analytics Engine
   ├─ Change Correlation Engine
   ├─ Deterministic Rule Engine
   ├─ Calculated Confidence Engine
-  │    └─ Explanation Provider
+  ├─ Evidence Package
+  ├─ Knowledge Retriever
+  │    └─ Approved synthetic runbooks and standards
+  ├─ Explanation Provider
   │         ├─ Offline deterministic (default)
   │         └─ OpenAI-compatible (optional, bounded, schema validated)
   ├─ Governance policy and simulated transitions
@@ -40,12 +44,17 @@ Streamlit UI — five pages, shared sidebar, contextual help
 5. Rules classify service impact and select the controlled recommendation.
 6. Confidence is calculated from nine exposed components. Contradictions reduce
    the total.
-7. The provider explains—but cannot change—the assessment.
-8. Governance validates role, rationale, mandatory evidence, rollback plan,
+7. Deterministic lexical and metadata retrieval selects three versioned passages
+   from the approved synthetic knowledge corpus. The resulting Knowledge
+   Document IDs and excerpts form a bounded RAG context.
+8. The provider is manually invoked and generates only a validated summary,
+   rationale, and uncertainty. Governed assessment and retrieval fields are
+   reattached locally, so the provider cannot change the decision or references.
+9. Governance validates role, rationale, mandatory evidence, rollback plan,
    security, configuration, and segregation of duties.
-9. Approved transitions change only session-local simulated state. Approved and
+10. Approved transitions change only session-local simulated state. Approved and
    blocked attempts are appended to audit.
-10. Reports serialize contemporaneous assessment and audit evidence.
+11. Reports serialize contemporaneous assessment and audit evidence.
 
 ## Runtime and concurrency
 
@@ -65,6 +74,18 @@ PowerShell exists only for local lifecycle convenience.
 ## Future adapter seam
 
 `adapters.py` defines read-adapter behavior and eight synthetic implementations:
-Network Management, Ticketing, CMDB, Metrics, Alarm, Log, Vendor Case, and
-Identity/Approval. A production design would implement these behind a secured
-integration tier; this prototype never reports a successful external connection.
+Network Management, Performance Management, Alarm Management, Log Management,
+Ticketing, CMDB, Vendor Cases, and Identity/Approval. Each implementation returns
+a production-shaped source snapshot with scenario-backed records, simulated
+freshness, data state, and an explicit `Not connected` status. A production
+design would implement these contracts behind a secured integration tier; this
+prototype never reports a successful external connection.
+
+## Future knowledge-retrieval seam
+
+`retrieval.py` defines a read-only `KnowledgeRetriever` contract and a local
+synthetic implementation. The current corpus contains approved fictional
+runbooks, procedures, engineering standards, and control guides. A production
+implementation can replace this backend with enterprise search or a vector
+store while preserving the bounded `RagContext` contract, document IDs,
+versions, excerpts, and data-boundary controls.

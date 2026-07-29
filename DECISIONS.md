@@ -35,8 +35,10 @@ offline explanation.
 ## D-006 — Synthetic adapters are contracts, not fake integrations
 
 Network, ticketing, CMDB, metrics, alarm, log, vendor-case, and identity/approval
-adapters expose read-only or simulated methods and label their data as synthetic.
-No integration-success claim is shown.
+adapters expose read-only scenario-backed records and label their data as
+synthetic. Every snapshot reports `Not connected`, while contract readiness,
+simulated freshness, and data state remain independently visible. No
+integration-success claim is shown.
 
 ## D-007 — Evidence packs are generated in memory
 
@@ -56,3 +58,18 @@ A YAML policy defines terms that cannot appear in repository paths, text,
 generated JSON, PDF text/metadata, databases, or image metadata. The recursive
 audit runs before tests and deployment checks. Only the policy file and
 development-tool internals/caches are excluded.
+
+## D-010 — Live AI uses the lowest-cost compatible model
+
+The optional OpenAI path uses `gpt-5-nano` with minimal reasoning, a 400-token
+completion ceiling, manual invocation, and session/process call budgets. The
+model generates narrative fields only; locally calculated decisions, evidence,
+and next steps are copied into the final response after schema validation.
+
+## D-011 — RAG is simulated through a replaceable governed contract
+
+A deterministic lexical and metadata retriever selects three bounded passages
+from versioned, approved synthetic operational documents. It returns document
+IDs, versions, excerpts, relevance, and matched terms through the same read-only
+contract expected from a future enterprise retriever. Retrieved knowledge guides
+the explanation but cannot become measured evidence or decision authority.
