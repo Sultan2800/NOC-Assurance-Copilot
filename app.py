@@ -59,7 +59,8 @@ def load_settings() -> Settings:
 
 st.session_state.app_settings = load_settings()
 st.session_state.repository = repository()
-st.session_state.llm_server_budget = llm_server_budget(st.session_state.app_settings.max_llm_calls_per_server)
+server_call_limit = int(getattr(st.session_state.app_settings, "max_llm_calls_per_server", 25))
+st.session_state.llm_server_budget = llm_server_budget(server_call_limit)
 render_sidebar(st.session_state.app_settings, st.session_state.repository)
 
 page = st.navigation(

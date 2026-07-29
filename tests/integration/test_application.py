@@ -37,6 +37,11 @@ def test_safe_and_offline_modes_disable_external_provider() -> None:
     assert not Settings(app_mode="offline").external_llm_ready
 
 
+def test_app_entrypoint_tolerates_pre_upgrade_settings_objects() -> None:
+    source = (ROOT / "app.py").read_text(encoding="utf-8")
+    assert 'getattr(st.session_state.app_settings, "max_llm_calls_per_server", 25)' in source
+
+
 def test_synthetic_fixtures_pass_configured_privacy_terms() -> None:
     from noc_assurance.privacy import find_prohibited_text
 

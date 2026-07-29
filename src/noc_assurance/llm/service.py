@@ -32,7 +32,7 @@ def explain_with_fallback(
         max_retries=settings.llm_max_retries,
         budget=budget or CallBudget(settings.max_llm_calls_per_session),
         server_budget=server_budget,
-        max_completion_tokens=settings.llm_max_completion_tokens,
+        max_completion_tokens=int(getattr(settings, "llm_max_completion_tokens", 400)),
         safety_identifier=(hashlib.sha256(session_reference.encode("utf-8")).hexdigest() if session_reference else ""),
     )
     try:

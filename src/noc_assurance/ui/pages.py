@@ -737,7 +737,10 @@ def change_assurance_page() -> None:
         for reason in explanation.rationale:
             st.markdown(f"- {reason}")
         st.caption(f"Explanation provider: {explanation.provider}")
-        st.caption("RAG references: " + ", ".join(explanation.knowledge_ids))
+        knowledge_ids: list[str] = getattr(explanation, "knowledge_ids", [])
+        st.caption(
+            "RAG references: " + (", ".join(knowledge_ids) if knowledge_ids else "Not available in this session")
+        )
         st.warning(explanation.uncertainty)
     with decision_cols[1]:
         render_metric_with_help(
